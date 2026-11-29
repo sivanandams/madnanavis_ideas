@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-11-29 — DrawbackDesk</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-11-29</div>
+    <h1>DrawbackDesk</h1>
+    <p class="pitch">Matches a small importer's customs entries against their international sales, returns, and destroyed stock to find refundable import duty, then packages broker-ready duty-drawback claims. Small sellers who now pay real tariffs can get back up to 99% of duty on goods that left the country.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US-based DTC and Amazon/Shopify brands importing $500K–$20M a year of finished goods (apparel, home goods, electronics accessories, outdoor gear) that also sell internationally (Canada, UK/EU, Australia via their own store or cross-border channels), or that destroy or re-export unsold and returned inventory. Usually a founder or ops lead with a freight forwarder and a customs broker, and no trade-compliance staff.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Duty drawback (19 U.S.C. §1313) lets an importer recover up to 99% of the duties, taxes, and fees paid on imported goods that are later exported or destroyed. With the higher Section 301 and 232 duties since 2018 and again since 2025, the money at stake for small brands is now real: a brand exporting 8% of its units can have tens of thousands of dollars a year in claimable refunds. Almost none of them file. Big drawback specialists set high claim minimums or take 20–30% contingency and chase only seven-figure importers. Doing it yourself means tying each export back to a specific import line (CBP Form 7501) by HTS code and quantity, staying inside the 5-year window, and producing proof of export. That work is data reconciliation across a customs broker's PDFs, Shopify/Amazon order exports, and carrier tracking, and nobody at a 15-person brand has time for it. So the refund expires unclaimed.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Brand uploads (or forwards from their broker) 7501 entry summaries and commercial invoices from the last 5 years, then connects Shopify/Amazon and their shipping accounts (ShipStation, EasyPost, DHL/FedEx exports).</li>
+      <li>Document AI extracts entry number, import date, HTS line, quantity, unit value, and every duty layer paid (MFN, Section 301, 232, MPF/HMF) into a normalized import ledger.</li>
+      <li>A matching engine links each international order, cross-border B2B shipment, and documented destruction or return-to-vendor to an eligible import line. Under substitution drawback (§1313(j)(2)) it can use any import with the same 8-digit HTS within the window, and it picks the import line with the highest duty paid to maximize the refund.</li>
+      <li>Each match gets an eligibility check: inside the 5-year window, the duty type is drawback-eligible (some tariff programs are excluded by their executive orders, so this is a rules table, not a guess), proof of export exists (tracking + carrier manifest), and the goods weren't already claimed.</li>
+      <li>A refund dashboard shows dollars by claim type, which exports lack proof, and which imports are about to age out. The brand can approve claim batches.</li>
+      <li>The system generates a claim package (the claim data file, matched import/export schedule, and proof-of-export bundle) that a partner licensed customs broker files in ACE. Refund status is tracked through liquidation.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">CBP 7501 / entry summary PDFs + ACE reports</span>
+      <span class="badge">Shopify, Amazon SP-API, WooCommerce orders</span>
+      <span class="badge">ShipStation / EasyPost / carrier export data</span>
+      <span class="badge">HTS schedule (USITC) + tariff-program eligibility rules</span>
+      <span class="badge">Document AI for broker paperwork</span>
+      <span class="badge">Partner customs broker for ACE filing</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Free "drawback scan" that shows the estimated refundable amount across 5 years. That number is the sales pitch. Then a 12–15% success fee on refunds actually paid by CBP, half the incumbents' rate and with no claim minimum. A later $199/mo "continuous drawback" plan files quarterly as exports happen, which also lowers the success fee to 8%. The broker partner gets a fixed per-claim filing fee that the platform pays.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Unused-merchandise substitution drawback (§1313(j)(2)) for finished goods only, with no manufacturing drawback and no NAFTA/USMCA-specific rules beyond flagging Canada/Mexico exports for manual review. Shopify and ShipStation integrations only. Broker documents come in by manual upload or email forwarding. One partner customs broker files the claims. The founder's real job in v1 is the matching engine and a hand-checked eligibility rules table. Go to market through Shopify Plus agencies, freight forwarders who want a referral fee, and ecommerce-operator communities where tariff pain gets discussed daily.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Drawback has been around since 1789 and is usually treated as a back-office niche for Fortune 500 importers, so few people see it as a product for small brands. Two changes make it one now. Small DTC brands suddenly pay meaningful duty, and their export and return data already sits in clean APIs (Shopify, ShipStation) instead of ERP systems, which removes the hardest part of drawback: finding proof of export. The hard part that remains is matching import lines to exports to maximize refunds, which is a combinatorial data problem. Automation beats a human consultant there, and there's no chat interface anywhere in the product. The free scan also shows a dollar figure the founder didn't know they were owed, which makes for an unusually easy first sale.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine. Drawback eligibility varies by tariff program and changes with executive action; verify current CBP guidance before filing.</footer>
+</div>
+</body>
+</html>
