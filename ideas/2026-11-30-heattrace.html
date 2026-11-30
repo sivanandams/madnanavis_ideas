@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-11-30 — HeatTrace</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-11-30</div>
+    <h1>HeatTrace</h1>
+    <p class="pitch">Reads every mill test report a small aerospace or defense machine shop receives, checks each heat's chemistry and mechanical values against the exact spec revision the customer PO calls out, and flags bad material before anyone cuts it.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>AS9100 / ISO 9001 machine shops and fabricators with 10–150 employees that supply aerospace primes, defense contractors, oil and gas, or medical OEMs. In practice, the buyer is the one or two quality engineers or QA managers who sign off on incoming material and put together certification packages for shipments.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Each bar, plate, or forging arrives with a mill test report (MTR, also called a material cert): a scanned PDF from a mill or distributor listing the heat number, chemical composition, tensile and yield values, hardness, heat treatment, and country of melt. The customer PO requires material to a specific spec and revision, for example AMS 4911 Rev P, ASTM A479, or 17-4 PH in condition H1025, often with DFARS 252.225-7009 specialty-metals and melt-origin clauses. Today a quality tech checks each cert line by line against spec tables, sometimes from paper copies of the spec. When something slips through (a superseded revision, an element just over its limit, a non-qualifying country of melt, a heat number that doesn't match the bar stamp), the result is a rejected shipment, a corrective-action request (SCAR) from the customer, scrapped parts that already have hours of machining in them, or a finding in an AS9100 or Nadcap audit. Counterfeit and falsified certs have become a well-known problem in aerospace and defense supply chains, so primes are tightening flow-downs. Meanwhile the shops absorbing this work have no extra quality headcount.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Receiving forwards the MTR PDF or photo to a dedicated inbox (certs@shop.heattrace.app) or drops it into a watched folder, tagged with the PO or job number.</li>
+      <li>Document AI pulls out a structured record: mill, heat/lot number, material grade, the specs the mill certifies to, every chemistry element with its value, mechanical results, heat-treat condition, and melt and manufacture countries.</li>
+      <li>The system reads the customer PO or traveler (uploaded once per job) to get the required spec, revision, condition, and any clause flags such as DFARS specialty metals, DFARS 7008, or "no mercury contamination."</li>
+      <li>A rules engine compares every extracted value against a curated limits table for that spec and revision. Results come back as pass/fail per line with the limit shown, and borderline values within measurement tolerance are highlighted for a human to judge.</li>
+      <li>Anomaly checks catch the warning signs of a bad cert: values that are suspiciously round, the same heat number with different chemistry across certs, a mill that doesn't produce that grade, a revision superseded before the cert date, or the same values reused across different heats.</li>
+      <li>The QA engineer approves or rejects in one click. Approved material gets a traceability record (heat → PO → job → serial numbers), and at shipment HeatTrace builds the customer cert package: a certificate of conformance (C of C) plus the attached MTRs, indexed and stamped.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Document AI / OCR for scanned MTRs</span>
+      <span class="badge">Curated spec limits library (AMS, ASTM, AISI, UNS grades)</span>
+      <span class="badge">DFARS 252.225-7009 / 7008 qualifying-country list</span>
+      <span class="badge">Email inbox &amp; folder ingestion</span>
+      <span class="badge">ERP/MRP hooks: JobBOSS, E2/ProShop, Epicor, Global Shop</span>
+      <span class="badge">PDF generator for C of C packages</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Tiered SaaS priced by certs processed per month: $249/mo for up to 150 certs, $599/mo for up to 600, and $1,200+/mo for multi-site shops with ERP sync. An optional per-spec add-on covers licensed full-spec limit sets, priced as a pass-through so the shop stays compliant with SAE and ASTM licensing. For comparison, one avoided SCAR or scrapped job of machined titanium costs more than a year of the base plan.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Cover only the roughly 40 alloy/spec combinations that make up most aerospace job-shop volume (common stainless, aluminum 6061/7075, Ti-6Al-4V, 4130/4340, Inconel 718), using limits entered from specs the customer already licenses. Ingestion is email and upload only. Skip ERP integration and use CSV export. Ship extraction, spec checks, DFARS melt-country checks, and the C of C package builder. Hold off on supplier scorecards and the cross-customer counterfeit-pattern network for later versions. To reach customers, go through AS9100 consultants, regional manufacturing extension partnership (MEP) centers, and the quality-manager communities on LinkedIn and Practical Machinist.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Small shops' quality software (QMS suites like ETQ, Unipoint, or ERP quality modules) stores certs but doesn't read them. Those tools treat an MTR as an attachment to file, when it's actually a dataset that can be checked against specs. The real value is the curated, revision-aware spec limits library, which a generic AI tool can't produce reliably and which gets more valuable with every spec added. A second advantage builds over time: once HeatTrace has seen thousands of certs from the same mills and distributors, it can spot falsified or copy-pasted certs that a single shop would never notice. That becomes a supply-chain integrity signal primes may eventually pay for directly. The buyer is a quality manager with personal audit exposure, so the purchase is driven by risk reduction rather than nice-to-have productivity, and churn is low because the traceability history becomes the shop's audit record.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
