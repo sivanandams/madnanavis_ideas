@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-01 — SubSheet</title>
+<style>
+  :root {
+    --bg: #fbf8f5;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #9a4a12;
+    --accent-soft: #f6e4d6;
+    --border: #ece2d9;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #e8935a;
+      --accent-soft: #3a2416;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #e8935a; --accent-soft: #3a2416; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf8f5; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #9a4a12; --accent-soft: #f6e4d6; --border: #ece2d9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-01</div>
+    <h1>SubSheet</h1>
+    <p class="pitch">When a specified building product is back-ordered or tariffed out of budget, SubSheet reads the spec section and the proposed alternate's data sheets, builds the line-by-line equivalency matrix architects demand, and assembles a substitution request that gets approved on the first pass.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Specialty subcontractors and the project engineers at small-to-mid general contractors ($10M–$150M annual volume) on commercial, institutional and multifamily jobs — especially trades with dense, performance-driven specs: door hardware, flooring, roofing and waterproofing, acoustical ceilings, storefront/glazing, and plumbing fixtures. Secondary buyer: independent manufacturer's reps who want to get their product "or-equal" approved onto jobs that specified a competitor.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Tariff swings, discontinued SKUs and long lead times mean the product named in the spec is often unavailable or blows the budget. Swapping it requires a formal substitution request (typically CSI Form 13.1A or the architect's own form) proving the alternate meets every requirement in the spec section — ASTM/UL test values, fire ratings, finishes, warranty terms, LEED/EPD documentation. A project engineer spends 4–10 hours per request digging through 40-page spec sections and multiple product data sheets, and roughly a third come back "rejected — insufficient data" or "revise and resubmit," each cycle costing 1–3 weeks of schedule. Late or rejected subs push installation dates, trigger liquidated damages risk, and erode margins on fixed-price bids where the sub was counting on the cheaper alternate.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>User uploads the project spec section (PDF, e.g., "08 71 00 Door Hardware") plus the proposed product's data sheets, test reports and warranty, and names the originally specified basis-of-design product.</li>
+      <li>Document AI parses the spec into atomic, checkable requirements — every "shall," referenced standard, numeric threshold, listed manufacturer, submittal requirement and substitution-procedure clause (deadline, form required, who pays redesign costs).</li>
+      <li>The system extracts the corresponding values from the alternate's data sheets (and from the basis-of-design product's public data sheet, auto-fetched where available) and builds a three-column matrix: Spec Requirement / Basis of Design / Proposed — each cell linked to the page it came from.</li>
+      <li>Each row is flagged green (meets/exceeds, with citation), amber (claim exists but no test report supports it, or a different test method is used), or red (fails or missing). Ambers come with a specific "ask the manufacturer for X" checklist the user can forward to the rep in one click.</li>
+      <li>SubSheet assembles the final package: completed substitution form pre-filled with project data, the cited comparison matrix, highlighted data-sheet excerpts, a cost/schedule-benefit statement, and a cover letter — exported as one bookmarked PDF ready to upload to Procore, ACC or email.</li>
+      <li>When the architect responds, the user logs the outcome and reviewer comments; SubSheet learns which reviewers and firms reject on which grounds and pre-flags those issues on the next request.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Spec-section PDF parsing (CSI MasterFormat structure)</span>
+      <span class="badge">Manufacturer data sheets &amp; test reports (user upload + public fetch)</span>
+      <span class="badge">Standards reference table (ASTM, ANSI/BHMA, UL, NFPA test-method equivalencies)</span>
+      <span class="badge">CSI 13.1A &amp; common architect substitution form templates</span>
+      <span class="badge">Procore / Autodesk Construction Cloud submittal APIs (v1.1)</span>
+      <span class="badge">UL Product iQ &amp; EPD registries for fire-rating and sustainability lookups</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Per-package pricing for low-volume subs ($79 per substitution request, with a free resubmission if the first one is rejected for missing data), and team plans at $299/mo for GCs and active subcontractors (up to 15 packages/month, shared reviewer-history library). Manufacturer's reps pay $499/mo per product line for a pre-loaded, verified data library that lets them generate an "or-equal" package for any project spec in minutes — a customer-acquisition tool they currently do by hand.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>One division only: Division 08 (openings — doors, frames and hardware), where specs are dense, standards are well-defined (ANSI/BHMA grades, UL fire labels) and substitutions are constant. PDF upload in, single bookmarked PDF out; no Procore integration, no automatic data-sheet fetching beyond a curated set of the top ~20 hardware manufacturers. Ship the requirement extractor, comparison matrix with page citations, traffic-light flags and the generated CSI 13.1A form. Go to market through door-hardware distributors and DHI (Door and Hardware Institute) chapters, whose hardware consultants write substitutions weekly, then expand to Division 07 roofing and Division 09 finishes.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Construction-tech money has flowed to project management, takeoff and bidding, while the substitution request — a small, ugly, high-stakes document — has been left to Word templates and copy-paste. It is a near-perfect AI task that is <em>not</em> a chatbot: structured extraction from two document types, a deterministic requirement-by-requirement comparison, and a cited output whose quality is judged by a single gatekeeper (the architect) with a binary verdict, so accuracy is measurable from day one. The 2025–26 tariff and supply volatility turned substitutions from an occasional nuisance into weekly work, and the reviewer-outcome history compounds into a moat: after a few hundred packages, SubSheet knows which architects reject for missing third-party test reports or BHMA grade mismatches before the request is ever sent. The manufacturer's-rep tier is the sneaky growth loop — reps are paid to get their products approved, will pay well to do it faster, and spread the tool to every contractor they work with.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
