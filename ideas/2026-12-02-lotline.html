@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-02 — LotLine</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-02</div>
+    <h1>LotLine</h1>
+    <p class="pitch">AI pulls FDA traceability data out of the harvest logs, invoices and bills of lading a mid-size produce grower or food hub already has, so they're FSMA 204-ready without buying an enterprise ERP.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Mid-size fresh-produce growers, packers, and regional food hubs and distributors (roughly $1M–$30M in revenue, 5–80 staff) that handle foods on FDA's Food Traceability List: leafy greens, tomatoes, peppers, cucumbers, fresh herbs, melons, sprouts, fresh-cut produce, shell eggs, and finfish or shellfish. They run on QuickBooks, paper harvest logs, and a spreadsheet, not a produce ERP. They sell to regional grocers, restaurant distributors, and institutional buyers who are already sending them "traceability readiness" questionnaires.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>FDA's Food Traceability Rule (FSMA Section 204) requires every business that grows, packs, ships, receives, or transforms a listed food to keep Key Data Elements (KDEs) for each Critical Tracking Event, assign and pass along a Traceability Lot Code, keep a written traceability plan, and give FDA an electronic sortable spreadsheet within 24 hours of a request. FDA moved the compliance date to July 2028, but large grocers and foodservice distributors aren't waiting. They want KDE data from suppliers now and quietly drop vendors who can't send it. The tools that exist (produce ERPs, enterprise traceability networks) cost five figures, take months to roll out, and are built for shippers 10–100× this size. So mid-size operators either keep putting it off and risk losing their best accounts, or spend nights re-typing lot numbers from muddy bin tags into spreadsheets that wouldn't hold up in a real recall.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The operator connects QuickBooks Online and forwards their sales/purchase invoices and BOL emails to a dedicated LotLine inbox, then picks which of their products are on the Food Traceability List from a guided checklist.</li>
+      <li>Field and packhouse crews use a no-login mobile web page to photograph harvest logs, bin tags, cooler logs, and incoming-supplier labels. Handwriting is fine.</li>
+      <li>Document AI pulls out the KDEs for each event (harvest date, field/location, commodity and variety, quantity and unit, cooling location, pack date, ship-from and ship-to, reference document numbers). It links them into lot "threads" and flags missing fields with a one-tap fix request sent back to whoever took the photo.</li>
+      <li>LotLine assigns compliant Traceability Lot Codes and prints GS1-128 or QR case labels from a cheap thermal printer. On shipment, it emails the buyer a KDE packet (PDF + CSV) attached to that invoice automatically.</li>
+      <li>On receiving, inbound supplier lot codes are matched to the purchase invoice, so transformation steps (repacking, fresh-cut, mixed boxes) carry lot lineage forward.</li>
+      <li>A "mock recall" button takes any lot code, customer, or date range and produces the FDA sortable spreadsheet plus a one-step-forward/one-step-back trace in seconds, along with a readiness score and gap list the operator can show buyers.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">QuickBooks Online API</span>
+      <span class="badge">Inbound email parsing (invoices, BOLs)</span>
+      <span class="badge">Document AI / handwriting OCR</span>
+      <span class="badge">FDA Food Traceability List &amp; KDE/CTE schema</span>
+      <span class="badge">GS1 GTIN / GS1-128 label generation</span>
+      <span class="badge">Zebra / Rollo thermal-printer support</span>
+      <span class="badge">Optional: FoodLogiQ / iTrade / ReposiTrak export formats</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$149/mo per facility (up to ~300 lots/month) and $349/mo for Pro (unlimited lots, transformation tracking, labels, and buyer-specific packet formats), billed annually with a fixed-fee "readiness setup" onboarding of $500. Downstream buyers get a free receiving portal for KDE packets, which works as a growth loop: a regional grocer or food hub that rolls LotLine out to its 40 suppliers effectively sells it for you. A paid buyer tier ($299/mo) adds supplier-readiness dashboards for larger buyers.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Fresh produce only (leafy greens, tomatoes, peppers, cucumbers, herbs, melons). Skip seafood, eggs, and cheese, which have different events and vocabulary. Support the harvesting, cooling, initial packing, shipping, and receiving events. Handle simple transformation (repacking) but leave complex fresh-cut recipes for later. Only QuickBooks Online and email-forwarded documents; no EDI. The core deliverables are the KDE extraction, TLC labels, the outbound KDE packet, and the mock-recall spreadsheet. Go to market through state Departments of Agriculture produce-safety programs, university extension FSMA trainers, regional food hub networks, and the grocers' own supplier-onboarding teams.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most traceability software asks a small operator to adopt a new system of record. LotLine works from the opposite assumption: almost every KDE FDA wants already exists, scattered across invoices, BOLs, and handwritten harvest sheets. The product is a document-understanding layer that rebuilds lot lineage from paperwork the business keeps anyway. Compliance comes as a byproduct of invoicing, which is the only way a 12-person packhouse at peak season will actually stay compliant. The 2028 delay also helps: enterprise vendors have moved their sales effort away from the long tail, while grocer pressure on suppliers keeps building, which leaves a gap for a cheap, buyer-distributed tool. And the mock-recall button is both the core compliance feature and the best sales demo. An operator who watches a 24-hour FDA request turn into a 10-second download, generated from their own invoices, rarely needs more convincing.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
