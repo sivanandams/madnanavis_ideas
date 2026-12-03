@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-03 — StaleCheck</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-03</div>
+    <h1>StaleCheck</h1>
+    <p class="pitch">Connects to a small company's books, finds the uncashed checks and forgotten customer credits that state unclaimed-property laws require it to report, and runs the due-diligence letters and state filings before an audit firm finds them first.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US businesses with roughly $3M–$150M in revenue that cut paper checks or carry customer balances (distributors, manufacturers, staffing firms, multi-location healthcare and dental groups, property managers, SaaS companies with refund credits), plus the outsourced bookkeepers, fractional CFOs, and small CPA firms who keep their books. The economic buyer is the controller or fractional CFO; the channel is the accounting firm serving dozens of such clients.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Every US state has an unclaimed-property (escheat) law: uncashed payroll and vendor checks, unapplied customer credits, unused refunds, and some gift-card balances legally belong to the owner, and after a dormancy period (often 1–5 years, depending on state and property type) the holder must try to contact the owner and then send the money to the state — usually the state of the owner's last known address. Most small companies have never heard of this and have never filed. States increasingly hire contingency-fee audit firms that can reach back ten or more years, estimate liability from sampled records when old books are missing, and add interest and penalties. A business that silently voided a decade of $40 uncashed checks back into income can face a five- or six-figure assessment. The enterprise compliance tools and specialist law firms built for this are priced for Fortune 1000 companies, so the SMB default is to do nothing and hope.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The customer (or their bookkeeper) connects QuickBooks Online or Xero. StaleCheck pulls outstanding checks from bank reconciliations, voided-check history, open customer credit memos and unapplied payments, and the address on each payee or customer record.</li>
+      <li>A classifier sorts each item into an unclaimed-property type (payroll, vendor, customer credit, refund, and so on) using the account, memo, and payee type. It flags likely false positives such as duplicate checks that were reissued, or balances between affiliated companies.</li>
+      <li>A rules engine routes each item to its state by owner address and applies that state's dormancy period, minimums, and report deadline. The output is a "liability map": what is reportable now, what becomes reportable this year, and what is already past due.</li>
+      <li>For items approaching dormancy, the system generates state-compliant due-diligence letters, standardizes addresses, and mails them through a print-and-mail API. Owner responses come back to a simple claim page, and "cashed or reissued" items drop off automatically.</li>
+      <li>At report time, it produces holder reports in the standard NAUPA electronic file format, plus a remittance summary for each state and a journal-entry suggestion so the books match what was sent.</li>
+      <li>For past-due exposure, it prepares a lookback estimate and a packet for a state voluntary disclosure agreement (VDA), which often reduces interest and penalties compared with being caught in an audit. Complex cases go to a partner attorney for a referral fee.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">QuickBooks Online &amp; Xero APIs</span>
+      <span class="badge">Bank reconciliation / uncleared items</span>
+      <span class="badge">Curated state dormancy &amp; reporting rules table (50 states + DC + territories)</span>
+      <span class="badge">NAUPA standard file export</span>
+      <span class="badge">USPS address standardization / NCOA</span>
+      <span class="badge">Print-and-mail API for due-diligence letters</span>
+      <span class="badge">LLM classifier for memo/payee categorization</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$129/mo per entity, billed annually, for continuous monitoring, letters, and annual filing. An accounting-firm plan at about $599/mo covers up to 20 client entities, so the firm can resell it as a compliance service at its own markup. One-time "cleanup and VDA prep" engagements cost $1,500–$5,000, depending on lookback years and number of states. Due-diligence mailings are passed through at cost plus a small margin.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>QuickBooks Online only. Cover only the property types that show up in the general ledger: payroll checks, vendor checks, customer credits, and refunds. Skip gift cards, securities, and insurance proceeds, which have far messier rules. Ship the liability map and due-diligence letters first, with NAUPA export for the 10 states that get the most holder reports, and add the rest of the states as the rules table matures. Keep humans in the loop: every classification and state assignment is shown for one-click confirmation before anything is filed. Sell first to 10–20 small CPA and bookkeeping firms, not to individual businesses. One firm brings many entities and a trusted voice to explain why this matters.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Unclaimed property is a real, legally binding liability that almost no small business knows it has. It looks like a boring reconciliation line ("outstanding checks over 180 days"), not a compliance category, so founders browsing for "compliance SaaS" ideas miss it, and the vendors who know it best sell only to enterprises. The data already sits in every accounting system's bank reconciliation, so the hard part isn't data access. The moat is a well-maintained state rules table plus a classifier tuned on messy SMB memos, both of which compound with every connected ledger. The strongest sales trigger is fear-based but concrete: once one client of a CPA firm gets a state audit letter, the firm wants every other client checked. Over time, aggregated data on which states audit which industries becomes its own risk-scoring product.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine. Unclaimed-property rules vary by state and change often; validate specifics with counsel before building.</footer>
+</div>
+</body>
+</html>
