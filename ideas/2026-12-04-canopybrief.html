@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-04 — CanopyBrief</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-04</div>
+    <h1>CanopyBrief</h1>
+    <p class="pitch">An arborist talks through a tree on site, and AI turns the photos and voice notes into an ISA-standard tree risk assessment report: risk matrix filled in, inconsistencies flagged, reassessment dates scheduled. A three-hour desk job becomes a ten-minute review.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>ISA Certified Arborists who hold the Tree Risk Assessment Qualification (TRAQ), including solo consulting arborists (ASCA members) and small tree-care companies (2–15 people). They write risk assessments for HOAs, property managers, municipalities, schools, insurers and attorneys. Most bill $250–$750 per assessed tree or $1,500+ for a site, and nearly all of them write the reports by hand at night in Word.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>A tree risk assessment is a liability document. If a limb later falls on a car or a person, that report gets read line by line in a deposition. Producing it means copying field notes onto the ISA Basic Tree Risk Assessment Form, working through the likelihood-of-failure × likelihood-of-impact × consequences matrices, writing a narrative, labeling photos, and listing mitigation options with residual risk. That takes 1.5–3 hours per tree, and a 200-tree HOA inventory takes weeks. Worse, the paperwork creates its own legal exposure. A report that notes "extensive decay at the root crown" but rates likelihood of failure as "improbable" can't be defended. Reassessment intervals are tracked in spreadsheets or not tracked at all, so a missed recheck becomes both a liability and lost recurring revenue. Arborists turn down assessment work they'd like to take because the writing is the bottleneck, not the fieldwork.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>On site, the arborist opens a mobile PWA, drops a GPS pin for the tree, takes photos (whole tree, defects, targets), and records a walk-around voice note in their own words: "Quercus agrifolia, about 34 inch DBH, cavity on the south side at 4 feet, maybe 30 percent shell loss, leans over the driveway, parked cars daily."</li>
+      <li>AI transcribes the note and maps it onto the structured TRAQ fields: species, size, site factors, load factors, defects by part (crown, trunk, roots), targets and their occupancy rate, and the proposed likelihood ratings. Photos are auto-tagged to the defects they show.</li>
+      <li>A deterministic rules engine applies the ISA risk matrices exactly as published, so the AI never invents the risk rating. It also flags internal contradictions: defect severity that doesn't match the likelihood of failure, a "constant" target with "rare" occupancy, or a missing mitigation option for a High or Extreme rating.</li>
+      <li>The arborist reviews and edits on the phone or desktop, picks mitigation options from species-aware suggestions (e.g., crown reduction vs. removal) with residual risk calculated, and sets the reassessment interval.</li>
+      <li>One click generates a client-ready, branded PDF: the completed ISA form, a plain-language summary for the HOA board, annotated photos, a site map pin, mitigation options with rough cost bands, and a signed limitations statement.</li>
+      <li>Reassessment dates go onto a calendar, and the client gets an automatic reminder ("3 trees on your property are due for reassessment") with a booking link. Separately, the system watches NOAA wind and storm reports for each assessed site, flags High-rated trees after a qualifying wind event, and drafts a "post-storm check" offer for the arborist to send.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">ISA TRAQ risk matrices (encoded as rules)</span>
+      <span class="badge">Speech-to-text + structured field extraction</span>
+      <span class="badge">Species failure-profile library (USDA / i-Tree species data + curated literature)</span>
+      <span class="badge">NOAA Storm Events &amp; local wind gust data</span>
+      <span class="badge">Parcel / GIS basemaps (Esri or Mapbox)</span>
+      <span class="badge">PDF generation with firm branding</span>
+      <span class="badge">Later: resistograph &amp; sonic tomography exports, QuickBooks / ArborGold / Jobber sync</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Solo plan at $69/mo (up to 25 reports/month, unlimited reassessment reminders) and Team plan at $179/mo (5 seats, shared client portal, inventory maps). For large HOA, campus and municipal inventories, add $0.75 per tree per year for monitored trees. The arborist passes this through to their client as a "managed tree-risk program," so the tool pays for itself and creates recurring revenue for the arborist too. Annual plans get two months free. The pitch writes itself: one extra billable assessment a month covers the subscription several times over.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Single-tree Level 2 (basic) assessments only. Mobile PWA capture (photos, GPS, voice), voice-to-TRAQ field extraction, deterministic matrix engine with the consistency checker, editable review screen, branded PDF, and a reassessment calendar with client email reminders. Leave out multi-tree inventory maps, advanced diagnostic device imports, storm-triggered alerts, and accounting sync until real usage shows they're needed. Start with 10–15 consulting arborists recruited through ASCA, state ISA chapter meetings, and TRAQ renewal courses. Offer free reports in exchange for side-by-side comparisons with their handwritten versions, which also builds the extraction test set.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Existing arborist software (job CRMs, estimating and inventory tools) is built for selling and scheduling tree work, not for the legally exposed writing that comes before it. The key design choice is that the AI never decides risk. It only structures what the arborist said and checks the logic, while a published, deterministic matrix produces the rating. That makes the report more defensible in court than a handwritten one, so the consistency checker is effectively "deposition insurance," which is a far stronger reason to pay than "saves time." The reassessment calendar and storm-event triggers turn a one-off report into recurring work for the arborist, so the product sells as a revenue engine rather than a cost. Over time, the geotagged library of assessed trees, defects and later failures becomes a dataset that insurers and municipal urban-forestry programs have no other way to get.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
