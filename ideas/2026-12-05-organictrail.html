@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-05 — OrganicTrail</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-05</div>
+    <h1>OrganicTrail</h1>
+    <p class="pitch">AI turns a small organic farm's seed receipts, harvest notes, and sales invoices into an audit-ready Organic System Plan and mass-balance record — so the annual certification inspection stops eating two weeks of winter.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small and mid-size certified-organic (or transitioning) vegetable, fruit, and mixed-crop farms in the US — roughly 1–200 acres, $100K–$3M in revenue, selling to co-ops, distributors, CSAs, and farmers markets — plus the small organic handlers (packers, brokers, aggregators) newly pulled into certification by USDA's Strengthening Organic Enforcement (SOE) rule.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Every certified operation must update its Organic System Plan (OSP) yearly and survive an on-site inspection where the inspector runs "mass-balance" and "traceback" audits: pick a lot sold in August and prove, with paper, which field it came from, which certified-organic (or documented non-available) seed was planted, every input applied, and that output volumes reconcile with acreage and yields. Since SOE took full effect in 2024, inspectors also expect fraud-prevention plans and supplier certificate verification. For a farmer this means a shoebox of seed invoices, a notebook of spray/amendment logs, and a QuickBooks export — reconciled by hand over 40–80 hours each winter. Missing records produce "noncompliances," and unresolved ones lead to suspension, which wipes out the organic price premium (often 20–100%) overnight. Existing farm-management software is either built for large conventional row-crop operations or is a generic field-log app that doesn't produce the certifier's actual forms.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Farmer connects QuickBooks/Xero (or uploads invoice PDFs and phone photos of receipts) and uploads last year's OSP and their certifier's inspection report.</li>
+      <li>Document AI classifies each record — seed purchase, soil amendment, pest control input, harvest, sale — and extracts product, lot, quantity, date, supplier, and field/bed.</li>
+      <li>Every input is checked automatically against the OMRI and WSDA approved-products lists and the National List (7 CFR 205.601/602); each seed purchase is checked for organic status and, if conventional untreated, prompts the farmer to document the commercial-availability search (3 suppliers) the rule requires.</li>
+      <li>Supplier certificates are verified against the USDA Organic Integrity Database, with alerts when a supplier's certification lapses or a handler lacks a required NOP Import Certificate.</li>
+      <li>A mass-balance engine reconciles planted area × expected yield vs. harvest records vs. sales volume per crop, flagging gaps (e.g., "you sold 30% more garlic than your harvest records support") before the inspector does.</li>
+      <li>Output: a pre-filled annual OSP update in the farm's specific certifier's format (CCOF, MOSA, OTCO, PCO, etc.), a one-click traceback packet for any sale lot, and a short punch list of the records still missing.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">QuickBooks Online / Xero APIs</span>
+      <span class="badge">Receipt &amp; invoice OCR (phone photos, PDFs)</span>
+      <span class="badge">USDA Organic Integrity Database</span>
+      <span class="badge">OMRI &amp; WSDA product lists</span>
+      <span class="badge">National List (7 CFR 205)</span>
+      <span class="badge">Certifier OSP form templates</span>
+      <span class="badge">Optional: Tend / Farmbrite / Google Sheets field logs</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Annual subscription tiered by operation size: $390/yr for small farms (under ~25 acres), $890/yr for mid-size and multi-crop farms, $1,800+/yr for handlers with supplier verification. Pitch it against what the farm already spends: USDA's Organic Certification Cost Share program reimburses up to 75% of certification costs (capped per scope), and pairing it with the certifier's fee lowers the effective price. Add a certifier/consultant channel license ($150/client/yr) for organic consultants who prep multiple farms.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Crops scope only (skip livestock and wild-crop scopes). Support 3 of the largest certifiers' OSP formats first. Core: record ingestion + classification, input/seed compliance checks, Organic Integrity Database supplier verification, per-crop mass-balance report, and traceback packet export to PDF. No field mapping, no sensors, no native mobile app — a responsive web app plus photo upload by email/SMS. Sell in the November–March "paperwork season" through certifier newsletters, state organic associations (e.g., MOSES/Marbleseed, NOFA chapters), and organic farming conferences.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most agtech targets yield or input optimization for big operations; this targets a regulatory paper problem for tiny ones, which venture-funded teams ignore because the market looks small. But the pain is mandatory, annual, and seasonal: every one of the roughly 17,000 US certified-organic operations (plus newly covered handlers) must redo it every winter, and failure has a precise dollar cost — the lost organic premium. The core AI task is narrow and verifiable — classify a receipt, match it to a public approved-input list, reconcile volumes — rather than open-ended chat, and every output maps to a form the certifier already demands. The SOE rule raised the bar in 2024, creating a regulatory "step change" moment that incumbents built for record-keeping, not audit reconciliation, haven't caught up to.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
