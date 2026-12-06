@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-06 — CreditSweep</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-06</div>
+    <h1>CreditSweep</h1>
+    <p class="pitch">AI goes through a dental practice's patient and insurance credit balances, sorts real overpayments from posting errors, and handles the refunds and state unclaimed-property filings, so a surprise audit doesn't become a five-figure penalty.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent dental practices and small dental groups (1–15 locations) in the US, plus the outsourced dental billing companies and fractional CFOs who serve them. The buyer is usually the office manager or practice owner. Expansion segments are orthodontists (with large prepaid treatment balances), optometry, physical therapy, and chiropractic.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Every dental practice management system builds up a long tail of credit balances: double payments, insurance paying after the patient already paid, write-off mistakes, and abandoned prepaid ortho plans. A typical practice carries $20K–$150K of them, and most go untouched for years because sorting them out is tedious. They are not free money. Insurance overpayments must be refunded to the payer (Medicare and Medicaid overpayments within 60 days of identification, under False Claims Act exposure). Real patient credits that go unclaimed must, by law, be sent to the state as unclaimed property after a dormancy period, usually 1–5 years. That requires due-diligence letters and a NAUPA-format report filed state by state. States increasingly use contingency-fee audit firms that look back 10+ years, estimate liability from samples, and add interest and penalties. Meanwhile, a credit balance that is really a posting error inflates or hides real A/R, so the books are wrong too. Office managers know the report exists, dread it, and never get around to it.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The practice connects its practice management system (Open Dental API at launch; CSV/report upload for Dentrix and Eaglesoft) and CreditSweep pulls every account with a credit balance plus its full ledger history.</li>
+      <li>A classification engine (rules plus an LLM reading the ledger notes) labels each credit: <em>posting error</em> (for example, a missed adjustment or a payment on the wrong family member), <em>insurance overpayment</em> (with the payer and claim identified), <em>true patient credit</em>, or <em>prepaid treatment in progress</em>. Each label comes with a confidence score and a one-line explanation.</li>
+      <li>Posting errors go into a fix-it queue with the exact suggested adjusting entry. Insurance overpayments produce a payer refund letter with the claim number. Government-payer items are flagged red with their 60-day deadline.</li>
+      <li>True patient credits trigger an automated outreach sequence: a refund-or-apply text and email, then a legally compliant due-diligence letter (USPS-mailed through a print API) when the state's dormancy deadline gets close.</li>
+      <li>Unresolved credits roll into a dormancy calendar keyed to each patient's last-known-address state. Every filing season the system generates the NAUPA-standard holder report for each state, plus the matching ledger write-off entries.</li>
+      <li>A running "exposure dashboard" shows dollars at risk by category and state. Its audit-defense export documents every decision with a timestamp.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Open Dental API</span>
+      <span class="badge">Dentrix / Eaglesoft report exports</span>
+      <span class="badge">State unclaimed-property dormancy rules (50-state table)</span>
+      <span class="badge">NAUPA standard file format</span>
+      <span class="badge">USPS print-and-mail API (e.g. Lob)</span>
+      <span class="badge">Twilio SMS + email</span>
+      <span class="badge">Payer address directory</span>
+      <span class="badge">LLM for ledger-note classification</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>A one-time "backlog sweep" of $750–$1,500 per location to clear historical credits, the moment the value is most obvious, since the practice often finds real money in posting errors that were hiding receivables. After that, $129/month per location for continuous monitoring, outreach, and annual state filings. Billing companies get a wholesale rate of $69/location so they can resell the service. An optional "audit defense" tier at $299/month adds look-back reconstruction and voluntary-disclosure-agreement preparation for practices that have already received a state audit notice.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Open Dental only (it has a real API and a large independent-practice user base), plus CSV upload as a manual fallback. Classification and the fix-it queue come first, with patient refund letters and payer refund letters. Unclaimed-property filing covers the 5 states with the most dental practices and the most aggressive audits (CA, TX, NY, FL, DE-incorporated groups) in v1; other states get a "here's your report, file it manually" export. No automatic ledger write-back: the system suggests adjustments and staff post them. Go to market through dental billing consultants, Open Dental user groups, dental CPA firms, and state dental association vendor showcases.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Unclaimed-property compliance software exists, but it is built for corporate treasury teams with dedicated compliance staff and charges enterprise prices. Dental revenue-cycle tools, in turn, focus on collecting money, not giving it back. CreditSweep sits in the gap nobody owns: refunding and escheating at small-practice scale. The hard part, and the moat, is not the filing. It is reading messy ledger histories well enough to tell a real overpayment from a clerical mistake, which is exactly where an LLM reading free-text ledger notes beats rigid rules. The backlog sweep also tends to pay for itself, because some share of the "credits" turn out to be misposted payments that hid real receivables. The pitch to a skeptical practice owner is "we'll find money and remove a liability," not "buy compliance software."</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
