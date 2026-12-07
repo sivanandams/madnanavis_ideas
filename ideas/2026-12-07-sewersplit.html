@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-07 — SewerSplit</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-07</div>
+    <h1>SewerSplit</h1>
+    <p class="pitch">Turns a craft brewery's batch logs into a filed sewer-credit claim, so it stops paying wastewater fees on water that left in kegs, spent grain and boil-off.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent craft breweries, brewpubs, distilleries, cideries and kombucha producers making roughly 1,000–30,000 bbl a year. They are big enough that water and sewer is a real line item ($1K–$8K/month), but too small to have a facilities or sustainability engineer. The US has roughly 9,000+ craft breweries, plus a long tail of other beverage makers with the same water profile.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Most municipal utilities bill sewer charges as a multiple of metered water use. The bill assumes every gallon that comes in goes down the drain. A brewery uses several barrels of water per barrel of beer, and a large share never reaches the sewer: it ships in the product, leaves as wet spent grain picked up by farmers, or evaporates in the boil. Sewer rates often match or beat water rates, so breweries routinely overpay on wastewater. Many utilities offer a remedy: a sewer credit, a "deduct meter" or a consumptive-use adjustment. But the rules differ by city. Each one has its own application, accepted evidence (a submeter, an engineering calculation, production records), filing window and renewal cadence. Owners either don't know the program exists, or they try once, get lost in the paperwork and give up. On top of that, many breweries are hit with high-strength wastewater (BOD/TSS) surcharges that they can't check or dispute.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Owner connects their brewery management software (or uploads a CSV of batch/packaging records) and forwards or uploads 12 months of water and sewer bills.</li>
+      <li>Bill OCR pulls out meter reads, billed gallons, water and sewer rates, and any surcharge lines, then builds a month-by-month cost picture.</li>
+      <li>A mass-balance engine estimates water that never reached the sewer: packaged volume (bbl sold in kegs, cans and bottles), spent grain and yeast removed (from grain bill × typical absorption, or hauler weight tickets), and boil-off (kettle volumes × evaporation rate). Every assumption is shown and can be edited.</li>
+      <li>The system looks the address up in a curated database of utility sewer-credit programs. It returns whether a program exists, what evidence it accepts, and whether a submeter is required. Then it shows the likely annual credit in dollars.</li>
+      <li>If a program applies, it generates the filled-out application in the utility's own format, plus a methodology appendix and supporting production records. The owner signs and submits it, or SewerSplit emails it where the utility allows.</li>
+      <li>It sets the renewal or periodic re-filing calendar (quarterly or annual), then re-runs the calculation from fresh batch data each cycle, so the credit keeps coming without anyone thinking about it.</li>
+      <li>Where no program exists, it produces a short "submeter ROI" brief (expected payback on installing a deduct meter on the brew house) that the owner can take to a plumber and the utility.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Brewery ERPs: Ekos, Orchestrated Beer, Beer30, Brewfather (API or CSV)</span>
+      <span class="badge">Utility bill OCR / email-forward ingestion</span>
+      <span class="badge">Curated utility sewer-credit program database (hand-built, city by city)</span>
+      <span class="badge">Utility rate schedules &amp; sewer-use ordinances (public)</span>
+      <span class="badge">Spent-grain hauler weight tickets (optional upload)</span>
+      <span class="badge">Smart submeter / IoT flow data (v2)</span>
+      <span class="badge">PDF form-fill + e-signature</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Free savings estimate (the lead magnet: "you are likely overpaying $X/year"). After that, the owner chooses either 25% of credits actually received in year one (pure contingency, zero risk to the brewery), or a flat $59/mo that covers filing, renewals and ongoing bill monitoring. A $149/mo multi-site tier serves taproom groups and contract brewers. Later revenue: referral fees from submeter installers, and a paid surcharge-dispute review ($199 per case) when BOD/TSS charges look off.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Breweries only, and only the 25–40 US metros with the densest craft-brewery populations and a documented sewer-credit or deduct-meter program (built by hand, one utility at a time; this database is the moat). CSV upload plus an Ekos integration, bill upload by PDF, the mass-balance calculator, savings estimate, and a generated application PDF for the supported utilities. No IoT, no surcharge disputes, no auto-submission. Go to market through state brewers guilds (many run sustainability or cost-saving programs), the Brewers Association's water and sustainability benchmarking community, and brewery ERP marketplaces. Two or three published case studies with real dollar credits will sell the rest.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Utility bill auditing is an old business, but contingency auditors chase large commercial and industrial accounts. A $20K/year brewery refund is too small for them and too fiddly for the owner. Meanwhile, the proof utilities ask for (how much water left as product or waste) already exists in the brewery's production software, just in barrels and pounds instead of gallons-to-drain. SewerSplit's real value is the translation layer between batch logs and municipal sewer-credit paperwork. Brewery ERPs won't build this, because it means tracking hundreds of local utility rules. Generic bill-pay tools can't build it either, because they don't have production data. AI does the unglamorous work: reading bills, mapping ERP exports and filling municipal forms. The product never feels like a chatbot; it feels like a refund check that shows up every quarter. The same engine extends to wineries, distilleries, cooling-tower-heavy food plants and car washes, all of which return less water to the sewer than they buy.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
