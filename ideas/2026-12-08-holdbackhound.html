@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-08 — HoldbackHound</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-08</div>
+    <h1>HoldbackHound</h1>
+    <p class="pitch">Finds the retainage that general contractors are still sitting on, works out when state prompt-payment law says it was due and how much interest has built up, and sends escalating demand letters until the subcontractor is paid.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small and mid-size specialty subcontractors in commercial construction: electrical, mechanical, drywall, glazing, concrete, fire protection. Think $2M–$40M in annual revenue, 20–200 active jobs a year, and one overworked office manager or part-time controller doing the billing. These firms usually have 5–10% of every contract held back as retainage, and over a year that adds up to six or seven figures sitting across dozens of finished projects.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Retainage is the last money on a job, and it is the money most likely to be forgotten. It falls due months after the crew has moved on. It depends on milestones the subcontractor doesn't control, like substantial completion, owner acceptance and the GC being paid. Collecting it also means paperwork nobody enjoys: final lien waivers, closeout packages, warranty letters. In the meantime, most states have prompt-payment statutes requiring retainage release within a set number of days, often 10–30 after the GC is paid or after completion, with statutory interest of 1–1.5% per month. Few subcontractors track those deadlines, so they never invoke them. That leaves the GC with no reason to hurry. Old retainage gets written off, or the deadline to file a lien or bond claim quietly passes, and the money is gone for good.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The subcontractor connects its accounting system, or uploads pay applications (AIA G702/G703 or the GC's own forms) and subcontracts. The system builds a retainage ledger for each job showing how much has been withheld, released and is still outstanding.</li>
+      <li>Document AI reads each subcontract for the retainage terms: the percentage, any step-down at 50% complete, release triggers, pay-if-paid or pay-when-paid clauses, and closeout requirements. It flags clauses that state law may make unenforceable.</li>
+      <li>The system works out the trigger date for each job. It checks public sources for evidence of completion, such as certificates of occupancy, final building inspections in municipal permit portals, and public-owner board approvals or recorded notices of completion. It then applies the right state's prompt-payment rules (public versus private project, owner-to-GC versus GC-to-sub) to set the statutory due date and accrue interest each day.</li>
+      <li>A dashboard ranks the outstanding retainage by dollars at risk, days overdue and days left until the lien or bond-claim deadline. A job close to losing its lien rights is marked red, whatever its dollar value.</li>
+      <li>With one click the system assembles a closeout package (conditional final waiver for that state, warranty letter, as-builts checklist) and a demand letter that cites the specific statute and the interest accrued so far. Letters escalate on a schedule: a friendly reminder, then a formal statutory demand, then a notice to the surety or owner, then a referral to collections or an attorney.</li>
+      <li>When payment arrives, the system reconciles it against the ledger, records the interest recovered and shows a running "money HoldbackHound found" total. That total is what justifies the price at renewal.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">QuickBooks / Sage 100 Contractor / Foundation APIs</span>
+      <span class="badge">Procore / GCPay / Textura (pay-app portals)</span>
+      <span class="badge">Document AI for pay apps &amp; subcontracts</span>
+      <span class="badge">50-state prompt-payment &amp; lien statute rules table</span>
+      <span class="badge">Municipal permit / CO portals (Accela, Tyler EnerGov)</span>
+      <span class="badge">County recorder notices of completion</span>
+      <span class="badge">Public-owner board minutes &amp; payment data</span>
+      <span class="badge">Certified mail / e-delivery API (e.g., Lob)</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>A hybrid that keeps the purchase decision easy. There is a base subscription of $199/mo for up to 50 active jobs, or $449/mo with no job limit, which covers the ledger, deadline alerts and closeout packages. On top of that is a success fee of 5% of any statutory interest recovered (not the principal) when a HoldbackHound demand letter led to payment. A free one-time "retainage audit" is the lead magnet: upload last year's pay apps and get a report of every dollar still held and every lien deadline at risk.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Launch in five states with large construction markets and strong prompt-payment interest provisions: Texas, Florida, California, Georgia and North Carolina. Cover private commercial projects and state or local public projects, and leave federal Miller Act jobs out of v1. Integrate with QuickBooks Online plus PDF upload of pay apps, and skip direct Procore and Textura sync for now. Look up completion evidence in the two or three largest metros in each state, and have the user confirm the completion date by hand everywhere else. The free audit should come first, since it can be delivered with a concierge model while the automation is built. Go to market through state subcontractor associations (ASA chapters), construction CPA firms, surety brokers and the trade groups for specialty contractors (NECA, MCAA and SMACNA local chapters).</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Construction-payment software today is built for one of two things: managing lien rights for everything owed (Levelset, now part of Procore) or speeding up pay applications. Retainage is treated as a field on an invoice, not a separate asset class with its own triggers, statutes and decay curve. HoldbackHound's edge is that it doesn't wait for the subcontractor to say the job is done. It works out when retainage legally fell due from public completion signals, such as certificates of occupancy, final inspections and recorded completion notices. That date is exactly what subs don't know and what GCs count on them not knowing. Citing the statute and the interest owed to the dollar changes how the GC reacts: retainage stops being a favor to ask for and becomes a debt that grows every month it's unpaid. The money also already exists and has been earned, so the ROI is unusually easy to show. The product doesn't promise future savings. It shows the customer cash that is theirs today.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
