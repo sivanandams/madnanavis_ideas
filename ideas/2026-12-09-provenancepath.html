@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-09 — ProvenancePath</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-09</div>
+    <h1>ProvenancePath</h1>
+    <p class="pitch">Turns a small museum's messy accession records into a NAGPRA compliance workplan: it flags items that may be covered, maps where they came from to present-day Tribal Nations, drafts consultation letters, and tracks every deadline through to repatriation.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small and mid-size institutions that receive federal funds and hold Native American collections but have no NAGPRA staff: county and city historical societies, small history and natural-history museums, university anthropology departments and teaching collections, state parks, and federal-grant-funded nature centers. The buyer is usually a lone registrar, collections manager, or executive director who already does five jobs.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>The 2024 revision of the NAGPRA regulations (43 CFR Part 10) made the rules much stricter. Institutions now have phased deadlines, running through early 2029, to update their summaries and inventories. They must consult Tribal Nations proactively instead of waiting to be asked. They face new "duty of care" limits on displaying or researching covered items without consent, and civil penalties if they fail to comply. Large museums hired NAGPRA coordinators. Small ones are stuck with handwritten catalog cards, decades-old PastPerfect exports, and vague donor notes like "found near the river, 1930s." Just working out <em>which</em> objects might be covered, and <em>which</em> Tribes to contact, can take hundreds of staff hours they don't have. Meanwhile Tribal Nations' repatriation offices are swamped with incomplete, badly targeted letters from institutions that couldn't do that groundwork. Both sides lose time, and ancestors stay on shelves.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The registrar uploads a collection export (PastPerfect, CatalogIt, CollectiveAccess or a CSV) and, optionally, scans of catalog cards, accession ledgers, and donor correspondence.</li>
+      <li>OCR and document AI normalize each record into structured fields: object type, materials, collection locality (however vague), collector, donor, date acquired, and any existing cultural attribution.</li>
+      <li>A classifier sorts each record into a NAGPRA category: possible human remains, possible funerary object, possible sacred object or object of cultural patrimony, likely not covered, or needs human review. It shows the evidence for every flag (for example, "'grave lot' in ledger note," "material: shell beads + locality: mound site"). Nothing is decided without a person confirming it.</li>
+      <li>A geographic engine geocodes historical place names and matches localities to treaty and land-cession boundaries, aboriginal-lands findings, and present-day Tribal Nation contacts. The output is a draft list of Tribes to consult for each group of objects.</li>
+      <li>The system drafts consultation letters and object summaries for each Tribe in a consistent, respectful format, tracks sends and responses, and logs every consultation event as an audit trail.</li>
+      <li>A compliance dashboard shows each deadline, the status of every object, duty-of-care restrictions (which items must be pulled from exhibit or research), and exportable drafts of the inventory and summary documents for submission to the National NAGPRA Program.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">PastPerfect / CatalogIt / CollectiveAccess exports</span>
+      <span class="badge">OCR for catalog cards &amp; ledgers</span>
+      <span class="badge">BIA Tribal Leaders Directory</span>
+      <span class="badge">Census AIANNH boundary files</span>
+      <span class="badge">Library of Congress Indian Land Cessions (Royce) maps</span>
+      <span class="badge">GNIS + historical gazetteers for old place names</span>
+      <span class="badge">Published National NAGPRA notices (Federal Register)</span>
+      <span class="badge">Deadline &amp; correspondence tracker</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Annual subscription tiered by collection size: about $1,800/yr for under 5,000 records, $4,800/yr for up to 50,000, and custom pricing above that. A one-time "collection triage" onboarding fee of $1,500–$5,000 covers bulk OCR and the first classification pass. The pricing is built to fit inside a National NAGPRA Program consultation/documentation grant or a state humanities grant, so the purchase can be funded rather than coming from a tight operating budget. A free, permanent tier for Tribal Nations gives their repatriation offices one shared inbox where structured requests from every institution on the platform arrive.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Museums only (leave federal agencies and private landowners out for v1). CSV and PastPerfect import only. Cover the classification pass, the Tribe-matching map, letter drafting, and the deadline and status dashboard. Skip automated generation of the final Federal Register notice. Classification is assistive only: every flag needs a staff confirmation, and the product never claims to make a cultural-affiliation determination. That decision legally belongs to the institution, in consultation with the Tribes. Pilot with 10 state and county historical societies through state museum associations and the regional museum associations (e.g., MPMA, SEMC). Recruit 2–3 Tribal Historic Preservation Officers as paid advisors to shape the letter templates and the Tribal inbox before launch.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most people think of NAGPRA as a legal or ethical issue, not a software problem. In practice, the bottleneck is data archaeology: decoding 90-year-old ledger handwriting, finding where "Johnson's farm, Pike Co." actually was, and mapping that onto 19th-century land cessions. That is exactly the kind of messy, structured extraction and geocoding where AI saves real hours, and none of it needs a chat interface. The regulation gives the market a hard deadline, a defined set of buyers (every federally funded institution with these collections), and a grant program that can pay for the purchase. Collection-management vendors treat NAGPRA as a checkbox field, and law firms are too expensive for a county historical society, so the space is basically empty. The free Tribal side also creates a network effect: once a Tribe's repatriation office receives clean, structured requests through ProvenancePath, it has a reason to steer other institutions onto the platform. And the product's purpose, getting ancestors and sacred items home faster, makes it something staff, boards, and funders actively want to support rather than merely tolerate.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
