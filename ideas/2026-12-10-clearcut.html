@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-10 — ClearCut</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-10</div>
+    <h1>ClearCut</h1>
+    <p class="pitch">AI reads an indie film or series script line by line and produces the clearance report an E&amp;O insurer demands — every brand, real person, artwork, song, location and title flagged with a risk level and a fix — in hours instead of a $5K, three-week clearance-house job.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent film, documentary-adjacent narrative, and streaming/YouTube-series producers working on budgets of roughly $50K–$5M — plus the line producers, production attorneys, and small production-service companies who handle paperwork for them. Secondary: film-school thesis programs and podcasts/audio-drama producers who also need E&amp;O coverage for distribution.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>No distributor, streamer, or broadcaster will take a project without Errors &amp; Omissions insurance, and no E&amp;O carrier will bind a policy without a script clearance report: a scene-by-scene review of every name, business, product, street address, phone number, artwork, quoted lyric, and title that could trigger a defamation, trademark, or right-of-publicity claim. Traditional clearance houses charge roughly $2.5K–$10K per feature script and take two to four weeks — and every rewrite means paying again or flying blind. Indie producers typically discover the requirement late (at the distribution deal), when the film is already shot and a flagged problem means expensive blurring, ADR, or recutting. The checklist is tedious and rule-bound, which is exactly why it is both expensive to buy and easy to skip.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Producer uploads a script (Final Draft .fdx, Fountain, or PDF). The parser splits it into scenes, sluglines, action, and dialogue, keeping page and scene numbers.</li>
+      <li>An entity-extraction pass flags every clearance-relevant item: character names, company and brand names, product mentions, real people, addresses, phone numbers, license plates, websites, artworks, song titles and lyrics, sports teams, and the project title itself.</li>
+      <li>Each flag is checked automatically: character names against public name/occupation lookups in the story's setting (the classic "is there a real Dr. Jane Mercer practicing in Cleveland?" test), brands against USPTO trademark records, phone numbers against the reserved 555-01XX range, titles against existing film/TV/book titles, and lyrics against public-domain status.</li>
+      <li>Every item gets a risk tier (clear / caution / must change or license) and a plain-English rationale with a suggested fix — rename, fictionalize, use a 555-01XX number, swap the brand, or get a release — drawn from standard clearance practice.</li>
+      <li>Output is an insurer-ready clearance report (PDF + spreadsheet) in the format E&amp;O brokers expect, plus an actionable to-do list for art department and props (releases needed, items to fictionalize or obscure on set).</li>
+      <li>On each rewrite the producer re-uploads; ClearCut diffs scenes and only re-reviews changed material, keeping a versioned audit trail of resolved items.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Final Draft (.fdx) / Fountain / PDF script parsers</span>
+      <span class="badge">USPTO trademark search data (TSDR / bulk data)</span>
+      <span class="badge">Business registries &amp; professional license lookups</span>
+      <span class="badge">Title databases (Copyright Office records, Open Library, TMDB)</span>
+      <span class="badge">Public-domain music &amp; lyrics status data</span>
+      <span class="badge">LLM entity extraction + rules engine for risk tiers</span>
+      <span class="badge">PDF/XLSX report generator</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Per-script pricing tied to length: about $249 for a short or episode, $699 for a feature script, including unlimited rewrite re-checks for 90 days. A $99/mo "slate" subscription for production companies and series producers covers multiple scripts per month. A premium "attorney-reviewed" tier ($1,500–$2,500) routes the AI report through a partner entertainment attorney who signs off — still well under clearance-house rates, with ClearCut keeping a margin.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>US-only, English-language scripts, narrative fiction only (skip documentaries, which need footage and archival clearance rather than script review). Ship the script parser, entity flagging, trademark/phone/title checks, and the PDF report; leave the real-person name-collision lookup partly manual (a human reviewer confirms "caution" names) until enough data exists to trust it. No on-set footage or visual scanning in v1. Go to market through E&amp;O insurance brokers who serve indies (they want faster, cheaper clearance so they can bind more policies), film-festival labs, Stage 32 and No Film School communities, and film schools.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most "AI for screenwriters" tools chase the creative side — coverage, notes, rewrites — a crowded market with weak willingness to pay. Clearance is the opposite: a boring, rule-based gatekeeping document that insurers and distributors <em>require</em>, so the buyer is the producer's money problem rather than the writer's ego. The work is structured enough that a strong extraction + lookup pipeline handles most of it, and the remaining judgment calls are exactly where a partner-attorney tier adds revenue rather than cost. The insurance broker channel is the hidden lever: brokers see every indie production that needs coverage and have a direct reason to recommend the tool. And because rewrites are constant, a per-project price with re-checks turns a one-time compliance chore into a living document producers come back to every draft.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
