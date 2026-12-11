@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-11 — CanopyPermit</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-11</div>
+    <h1>CanopyPermit</h1>
+    <p class="pitch">Turns an arborist's job-site photos and trunk measurements into a complete, city-specific tree-removal permit packet — with mitigation fees quoted to the customer before the job is sold.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small and mid-size tree-care companies (roughly 2–40 employees) and consulting arborists working in metros with protective tree ordinances — think the Bay Area, Austin, Atlanta, Portland, Seattle, Charlotte, Miami-Dade, and fast-growing suburbs that have adopted "heritage" or "protected tree" rules. Secondary buyers: residential landscape architects and small infill home builders who must clear trees before breaking ground.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Hundreds of US cities and counties now regulate private-property tree removal, and every one has its own rules: different protected species lists, different diameter-at-breast-height (DBH) thresholds, different replacement ratios ("plant 3 inches of new caliper per inch removed"), in-lieu tree-fund fees, required certified-arborist reports, and posting/notice periods. A tree crew that quotes a $4,000 removal often finds out <em>after</em> the customer signs that the oak is protected, a $3,500 mitigation fee applies, and the permit takes 3–6 weeks — so the job stalls, the customer gets angry, and the crew's schedule has a hole in it. Owners and office managers burn hours each week reading municipal code PDFs, filling out inconsistent city forms, and writing the same arborist justification letters by hand. Doing a removal without the permit risks fines that can run into the thousands per tree, which lands on the contractor's reputation even when the homeowner pushed for it.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>On site, the estimator opens a mobile web app, drops a pin on the property, and for each tree snaps 2–3 photos and enters the DBH (or a tape-measured circumference the app converts).</li>
+      <li>Vision model suggests species from bark/leaf/canopy photos; the estimator confirms or corrects with one tap. The app also records condition notes (dead, hazardous, structural defect, encroaching on foundation) from a short checklist.</li>
+      <li>The parcel's address is resolved to its jurisdiction (city vs. unincorporated county, plus any historic or overlay district), and a rules engine applies that jurisdiction's encoded ordinance: is a permit required, which exemptions apply (dead/hazard trees, small DBH, invasive species), required replacement trees, and estimated in-lieu fees.</li>
+      <li>Before the estimator leaves the driveway, the customer quote is updated with a "permit &amp; mitigation" line item and a realistic schedule ("permit typically 18–25 days in this city"), so the price is honest at signing.</li>
+      <li>Once the job is sold, the app generates the permit packet: the city's own application form pre-filled, a site sketch with tree locations over the parcel map, a photo log, and a draft arborist report citing the specific ordinance sections and hazard/condition justifications — ready for the ISA-certified arborist to review and sign.</li>
+      <li>A permit tracker logs submission date, posting/notice deadlines, reviewer comments, and approval, and nudges the office when a city has gone quiet longer than its typical turnaround — then drops the approved job onto the crew calendar.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Municipal tree ordinances (Municode, American Legal, city sites)</span>
+      <span class="badge">City permit forms &amp; fee schedules</span>
+      <span class="badge">County parcel / GIS + jurisdiction boundaries</span>
+      <span class="badge">Tree-species vision model (fine-tuned on bark/leaf/canopy)</span>
+      <span class="badge">ISA species &amp; appraisal references</span>
+      <span class="badge">Field-service CRMs: Jobber, ArboStar, SingleOps</span>
+      <span class="badge">PDF form fill + e-signature</span>
+      <span class="badge">Online permit portals (Accela, CitizenServe) — later</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Per-seat-light SaaS priced by service area: $99/mo for one metro's ordinance pack and up to 15 permit packets, $249/mo for up to 3 jurisdictions' packs with unlimited packets and CRM sync, and $499/mo for multi-metro operators. A pay-as-you-go option ($39 per packet) captures occasional users and landscape architects. The ROI story is simple: one stalled $5K job or one avoided citation pays for a year.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Pick a single dense, heavily regulated metro (e.g., one California region or the Austin area) and hand-encode the 10–20 jurisdictions in it as structured rules, reviewed by a local consulting arborist on a paid-advisor basis. Ship the on-site eligibility check + fee estimate and the pre-filled PDF packet; skip portal auto-submission, CRM sync, and the species-recognition model (manual species dropdown is fine for v1). Distribution via the regional ISA chapter, Tree Care Industry Association events, and arborist Facebook groups, plus a free "Is my tree protected?" lookup page for homeowners that feeds leads back to subscribing contractors.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Arborist software today (ArboStar, SingleOps, Jobber) is about scheduling, crews, and invoicing — none of it understands municipal code, and permit-expediter tools target big construction projects, not a single backyard oak. The real wedge isn't the paperwork at all: it's moving the compliance answer to <em>quote time</em>, so the contractor stops losing margin and goodwill on jobs that were mispriced from the start. The AI is invisible — it reads ordinances into a rules engine, guesses species from photos, and drafts justification language — while the user just taps through a field workflow. And the per-jurisdiction rules library compounds into a moat: each new city encoded makes the product more valuable to every crew in that metro, and the homeowner-facing lookup turns the same data into a lead-generation channel that generic field-service tools can't copy quickly.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
