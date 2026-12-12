@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-12 — HiveGrade</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-12</div>
+    <h1>HiveGrade</h1>
+    <p class="pitch">Phone and thermal-camera photos turn into a timestamped, GPS-stamped frame-strength grade for every colony a migratory beekeeper rents to almond growers, so the beekeeper keeps the strength bonus and wins the disputes.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Commercial migratory beekeepers running roughly 300–5,000 colonies who truck hives to California's almond orchards each February. Pollination brokers who place hives for many beekeepers are the second segment. Growers and third-party hive inspectors come later, through a read-only portal.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Almond pollination is the biggest paycheck of a commercial beekeeper's year. About two-thirds of all US managed colonies go to the almond bloom, and rental is priced per colony with a minimum "frames of bees" average (often 6–8 frames). Many contracts add bonuses above that line and cut the price below it. Strength is checked by inspectors who lift a lid on a small sample of hives on a cold morning and eyeball how many frames the cluster covers. A beekeeper whose hives scored 6.8 on one inspector's sample can lose thousands of dollars per drop, and has no records of their own to argue with. They also find out too late which yards are weak. The time to combine or swap colonies is before the trucks roll, not after the grower's report comes back. Today the only evidence on the beekeeper's side is a crew lead's memory and a few unlabeled phone photos.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The beekeeper sets up the season: imports the contract terms (rate, minimum frame average, bonus and penalty tiers, sampling rules) and the drop list for each orchard block.</li>
+      <li>At dawn, a crew member opens each sampled hive and takes one top-down photo of the frames with the phone app. A clip-on thermal camera is optional and makes the result better. The app works offline (orchards have bad signal) and records GPS, time and the outside temperature.</li>
+      <li>A vision model counts the "seams" of bees between top bars and gives a frames-of-bees estimate with a confidence band. Temperature matters because clusters shrink in the cold, so the model corrects for it. Low-confidence photos are flagged for a second shot right away, while the lid is still off.</li>
+      <li>The dashboard rolls hive grades up to yard and drop averages against each contract's minimum. It flags drops at risk of the penalty tier before delivery and suggests which strong yards could fill them.</li>
+      <li>When the grower's inspection report arrives, the beekeeper uploads it. HiveGrade lines it up against its own graded sample for the same drop and dates, and writes a dispute packet: photos, timestamps, locations, the sampling method used and the size of the gap.</li>
+      <li>The beekeeper can share a read-only, tamper-evident strength certificate for each drop with the broker or grower. That certificate turns into a selling point when the beekeeper negotiates next season's contracts.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Offline-first mobile capture (iOS/Android)</span>
+      <span class="badge">FLIR / thermal clip-on camera SDK (optional)</span>
+      <span class="badge">Vision model for frame-seam counting</span>
+      <span class="badge">Hourly weather / temperature API</span>
+      <span class="badge">GPS + hash-chained photo audit log</span>
+      <span class="badge">Contract terms &amp; drop list import (CSV/PDF)</span>
+      <span class="badge">Inspection report parsing (PDF/photo OCR)</span>
+      <span class="badge">CA county hive-location (BeeWhere) registration export</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Priced per colony per season, matching how beekeepers are paid: about $0.75 per graded colony, with a $300 minimum for a season. A 2,000-colony outfit pays around $1,500, which is less than what one tenth of a frame below a penalty line costs on a single large drop. A broker plan at $2,500 per season covers every beekeeper the broker places. Dispute packets come with the plan. Year-round grading for other pollination crops (blueberries, cherries, apples) and for USDA ELAP colony-loss claims would be an add-on later.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>California almonds only, one six-week season. Grading uses top-down photos (thermal optional). The first model is trained on a few thousand photos labeled by two or three experienced inspectors, and its error is checked against hand counts with frames pulled. The capture app, contract and drop setup, drop-average dashboard and dispute packet export are the whole product. No hive-scale or sensor hardware, no grower-side marketplace, no varroa or disease detection. Go to market through the American Beekeeping Federation and American Honey Producers Association conventions held each January, a few well-known pollination brokers, and paid pilots with three or four mid-size outfits during the next bloom.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Hive-tech startups have gone after the grower's side (in-hive sensors, managed robotic hives) or the hobbyist's side (hive-check journaling apps). Nobody builds for the beekeeper at the moment money changes hands. A pollination contract is really a measurement contract, and today the payer owns the measurement. HiveGrade gives the payee its own evidence, using a phone the crew already carries and a method inspectors already accept (frames covered when the bees are clustered). The six-week season sounds like a weakness, but it works in the product's favor: the buying decision is urgent and on a calendar, the data piles up into a multi-year strength history for each yard, and that history is the start of an underwriting asset that lenders, colony-loss insurers and USDA disaster programs currently lack.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
