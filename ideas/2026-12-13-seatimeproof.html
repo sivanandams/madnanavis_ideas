@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-13 — SeaTimeProof</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-13</div>
+    <h1>SeaTimeProof</h1>
+    <p class="pitch">Turns vessel logs, AIS tracks and crew rosters into sea-service letters the US Coast Guard's licensing center accepts on the first try, so tugboat, ferry and charter operators stop losing crew upgrades (and crew) to paperwork.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small and mid-size US workboat operators with roughly 15–300 credentialed mariners: inland towing and harbor tug companies, passenger ferries, offshore supply and crew-boat operators, and whale-watch or fishing-charter fleets. The person who buys it is the crew manager or office manager who currently writes sea-service letters by hand. Individual mariners and maritime training schools are a second, smaller segment.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>To renew or upgrade a Merchant Mariner Credential (deckhand to mate, mate to master, adding tonnage or a route), a mariner must prove days of service on specific vessels: tonnage, horsepower, route class (inland, Great Lakes, near-coastal, oceans), position held and hours worked per day. Proof comes as letters from each employer, signed and formatted to the National Maritime Center's rules. The rules have traps: a "day" needs at least 4 hours on some vessels and 8 on others, 12-hour watch schedules can count as 1.5 days only on certain vessel types, and service on the wrong route class doesn't count toward the endorsement sought. Office staff compile these letters from paper logbooks and payroll, often years later, and the NMC sends applications back for errors. Each rejection adds weeks or months. Meanwhile the operator can't legally promote the mariner into the wheelhouse, in an industry with a chronic shortage of licensed captains and mates. Crew leave for employers who "handle the paperwork."</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The operator adds its fleet once: each vessel's official number, gross tonnage, horsepower and normal operating routes. SeaTimeProof pre-fills most of this from Coast Guard vessel documentation records.</li>
+      <li>Daily service data flows in from what the company already has: crew rosters or payroll exports, electronic logbook entries, and AIS position history for each vessel. Old paper logs can be photographed; the app reads dates, crew names and watch hours from them.</li>
+      <li>A rules engine turns each mariner's records into credited sea days, applying the hours-per-day thresholds, watch-schedule multipliers and route classification from the vessel's actual AIS track (for example, flagging that a trip crossed the boundary line into near-coastal waters).</li>
+      <li>Each mariner gets a running ledger: days credited by vessel, tonnage band, route and position, and how far they are from the next endorsement they want, such as Master 100 GRT Near-Coastal.</li>
+      <li>When a mariner applies, the crew manager clicks once to generate a sea-service letter or CG-719S form in the NMC's required format, with a pre-check that catches the common rejection reasons before it's signed.</li>
+      <li>Mariners get a read-only portal to see their own ledger and download letters, even after they leave the company, which the operator can offer as a recruiting benefit.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">USCG vessel documentation lookup (PSIX / NVDC)</span>
+      <span class="badge">AIS history API (e.g. Spire, MarineTraffic)</span>
+      <span class="badge">COLREGS boundary-line &amp; route-class geodata</span>
+      <span class="badge">Payroll / crew-scheduling CSV import (Helm CONNECT, ADP)</span>
+      <span class="badge">Electronic logbook export</span>
+      <span class="badge">OCR for photographed paper logbooks</span>
+      <span class="badge">NMC rules table (46 CFR Part 10/11 service requirements)</span>
+      <span class="badge">PDF generation + e-signature</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Per credentialed mariner per month: about $6 per mariner, with a $99/month minimum. A 60-mariner towing company pays about $4,300 a year, less than the cost of one licensed mate sitting idle for a month while an upgrade application bounces. A one-time back-file service ($15–25 per mariner) digitizes years of old logbooks during onboarding. A personal plan for individual mariners ($49/year) lets them keep their own ledger across employers, which also brings new operators in through their crews.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Deck-side credentials only (mate and master endorsements, under 1,600 GRT), US domestic routes only, and the three most common vessel types: towing vessels, small passenger vessels and offshore supply vessels. Roster and payroll CSV import, AIS route classification, the sea-day ledger, letter/CG-719S generation and the pre-submission checker. No engineering endorsements, no STCW international certificates, no medical certificate tracking, and no direct filing with the NMC. Sell through regional towing and passenger-vessel associations (American Waterways Operators, Passenger Vessel Association) and maritime schools that prepare students for upgrade exams.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Maritime software sells to fleet operations: maintenance, compliance inspections, crew scheduling. Sea-service paperwork looks like a minor HR task, so nobody builds for it, but it is the bottleneck on the industry's biggest problem, the shortage of licensed officers. The key insight is that AIS already records where every vessel went, so the hardest judgment call in a sea-service letter (which route class the time counts toward) can be computed instead of guessed. That turns a dreaded paperwork chore into a retention tool: an operator that can promise "your upgrade letters are always ready" wins crew from competitors. The mariner-owned ledger also builds a network effect a crew-scheduling vendor won't copy, because it follows the person, not the boat.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
