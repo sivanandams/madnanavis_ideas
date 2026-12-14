@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-14 — LabelPass</title>
+<style>
+  :root {
+    --bg: #fbf8f5;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #8a3b12;
+    --accent-soft: #f6e3d6;
+    --border: #ebe1d8;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15110e;
+      --card-bg: #1e1814;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #e59a62;
+      --accent-soft: #3a2416;
+      --border: #352b24;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15110e; --card-bg: #1e1814; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #e59a62; --accent-soft: #3a2416; --border: #352b24;
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf8f5; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #8a3b12; --accent-soft: #f6e3d6; --border: #ebe1d8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-14</div>
+    <h1>LabelPass</h1>
+    <p class="pitch">Pre-flight checks a craft brewery, winery, or distillery's label artwork against TTB labeling rules and historical COLA rejections — before it's submitted — so a new release doesn't lose weeks to a "Needs Correction."</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small US alcohol producers that ship a steady stream of new SKUs — craft breweries doing seasonal and one-off releases, small wineries with multiple vintages and single-vineyard bottlings, and craft distilleries/RTD canners — typically 10–150 label approvals (COLAs) a year, with no in-house compliance person. Secondary buyers: the label/packaging design studios and contract brewers who submit on clients' behalf.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Most alcohol labels sold across state lines need a Certificate of Label Approval from the TTB before the product can ship, and many states then require their own label registration on top. The rules (27 CFR Parts 4, 5, 7 and the Part 16 health warning) are detailed and fussy: the "GOVERNMENT WARNING" wording and capitalization, minimum type sizes tied to container size, class/type designations, appellation and vintage rules for wine, age statements for spirits, alcohol-content tolerances, net contents, and when a formula approval is required first. A single miss returns the application as "Needs Correction," and resubmitting puts the release back in the queue. For a brewery with a can run, a release-day party, and distributor orders booked, a slipped COLA means warehoused inventory, reprinted labels or cans, and lost shelf slots. Today the fix is a $150–$400-per-label consultant or a founder squinting at regulations at midnight.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Producer uploads the label artwork (PDF/AI/PNG proof) and picks the product type (malt beverage, wine, distilled spirits), container size, and intended distribution states.</li>
+      <li>Vision + layout analysis extracts every mandatory element — brand name, class/type, alcohol content, net contents, name and address, health warning, allergen/sulfite and color-additive disclosures — and measures text heights and placement against the rule for that container size.</li>
+      <li>A rules engine (deterministic, not a chatbot) checks each element against the applicable CFR sections and flags errors with the exact citation and a plain-English fix, e.g. "Health warning: 'Government Warning' must be in capital letters and bold; your proof uses title case."</li>
+      <li>A "similar approvals" panel searches TTB's public COLA registry for approved labels with the same class/type and claims (e.g., "barrel-aged," "hazy IPA," "estate bottled") to show how others phrased it — and flags terms that commonly trigger formula requirements or corrections.</li>
+      <li>Output: a pass/fail checklist PDF the designer can work from, a prefilled field sheet for the COLAs Online form, and a tracker showing every label's status from proof → submitted → approved → state registrations done.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">27 CFR Parts 4, 5, 7, 16 (eCFR, versioned)</span>
+      <span class="badge">TTB Public COLA Registry (approved label images &amp; data)</span>
+      <span class="badge">TTB guidance, rulings &amp; formula-requirement lists</span>
+      <span class="badge">Vision/OCR with font-size measurement</span>
+      <span class="badge">State label-registration requirements table</span>
+      <span class="badge">Figma / Adobe Illustrator export or Dropbox folder watch</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Tiered subscription by label volume: Starter $49/mo (up to 3 label checks/month, ideal for a small winery), Brewery $149/mo (15 checks/month plus the status tracker and state-registration checklist), and Studio $299/mo for design agencies and contract producers managing multiple client brands. Pay-as-you-go $39 per check for occasional users. The pitch writes itself: one avoided correction cycle on a can run pays for a year.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Malt beverages only for v1 (craft breweries have the highest SKU churn and are the easiest community to reach), covering the federal mandatory-information checks and the health warning. Upload a flat proof, get the checklist and citations, and track status manually. Skip wine appellation logic, spirits age statements, formula drafting, and automated state registration until v2. Distribute through state brewers guilds, Brewers Association forums, can-printing and label-printing vendors (offer them a white-labeled "pre-press compliance check"), and craft beverage packaging designers on Instagram/Behance.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Alcohol compliance software exists, but it's built for after approval — tracking state registrations, licenses, and direct-to-consumer shipping tax — and it's priced for wine groups and large distributors. The expensive mistake happens earlier, in the design file, where nobody is looking. The approved-label registry is public, which makes it a huge free corpus of examples, but almost nobody mines it as a "how did others phrase this" reference at design time. And the AI here is mostly measurement and pattern-matching on a fixed rulebook (type height in millimeters, required wording, placement), which is reliable and easy to audit. That's the kind of AI a compliance buyer will trust, unlike an open-ended assistant. Selling through label printers and can suppliers puts the check at the step every SKU must pass through, giving built-in distribution that pure-software competitors don't have.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
