@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-15 — ColdChainClerk</title>
+<style>
+  :root {
+    --bg: #f6f9fb;
+    --card-bg: #ffffff;
+    --ink: #161b20;
+    --ink-soft: #4b5660;
+    --accent: #1d5f8a;
+    --accent-soft: #dcebf6;
+    --border: #dbe4ec;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1318;
+      --card-bg: #151c23;
+      --ink: #e8eff5;
+      --ink-soft: #a6b4c0;
+      --accent: #5aaee0;
+      --accent-soft: #182b3a;
+      --border: #28323c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1318; --card-bg: #151c23; --ink: #e8eff5; --ink-soft: #a6b4c0;
+    --accent: #5aaee0; --accent-soft: #182b3a; --border: #28323c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f9fb; --card-bg: #ffffff; --ink: #161b20; --ink-soft: #4b5660;
+    --accent: #1d5f8a; --accent-soft: #dcebf6; --border: #dbe4ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-15</div>
+    <h1>ColdChainClerk</h1>
+    <p class="pitch">Reads a pediatric clinic's vaccine-fridge data-logger files, catches temperature excursions the moment they happen, and assembles the state VFC excursion report, manufacturer stability inquiries, and quarantine checklist so a $20K fridge of publicly funded vaccine isn't written off as "negligent loss."</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent pediatric and family-medicine practices, rural health clinics, FQHC satellite sites, and independent pharmacies enrolled in the CDC Vaccines for Children (VFC) program or a state-supplied adult vaccine program — typically 1–6 storage units per site, where the "vaccine coordinator" is a nurse or office manager doing it part-time.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>VFC providers must monitor every storage unit with a certified digital data logger, review min/max temps each workday, and respond to any out-of-range reading with a specific protocol: label the stock "Do Not Use," record the excursion details, contact each vaccine manufacturer for stability guidance by lot, and report to the state immunization program — often on a state-specific form and within tight timelines. Power outages, a door left ajar over a weekend, or a failing compressor are common, and the paperwork lands on someone who also runs the front desk. When the response is late or incomplete, states can classify the wasted doses as negligent loss and require the practice to replace them dose-for-dose at its own cost, and repeated issues can jeopardize program enrollment. Meanwhile, many "excursions" are actually salvageable — manufacturers frequently confirm the stock is still viable — but only if someone pulls the logger data, works out cumulative time out of range, and makes the calls with lot numbers in hand.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Clinic connects its data loggers (vendor cloud export or a scheduled CSV upload / email-forward of the logger report) and enters each unit's inventory by product, lot, expiry, and dose count — or imports it from the state immunization information system (IIS) order/inventory export.</li>
+      <li>The excursion engine continuously parses readings, distinguishes real excursions from probe artifacts (e.g., a single spike during a door-open restock), and computes duration, peak/min temperature, and cumulative time out of range per unit.</li>
+      <li>On a real excursion, the on-call coordinator gets an SMS with a one-tap checklist: confirm the stock is quarantined, note the cause, and whether a backup unit was used.</li>
+      <li>The system auto-builds a per-manufacturer "stability inquiry packet" (product, lots, excursion profile, logger graph) so the coordinator can call or submit the manufacturer's online form in minutes, then logs each manufacturer's viability decision by lot.</li>
+      <li>It fills the state's excursion/loss report template with the logger data, timeline, and manufacturer responses, attaches the temperature graph, and flags any dose that must be marked non-viable and returned.</li>
+      <li>Everything rolls into an audit-ready binder for the next VFC compliance site visit: daily temp review sign-offs, excursion history, corrective actions (e.g., "replaced unit," "added power-outage alarm").</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Data-logger vendor clouds &amp; CSV/PDF exports</span>
+      <span class="badge">Email-in parser for logger alert emails</span>
+      <span class="badge">State IIS inventory/order exports</span>
+      <span class="badge">CDC Vaccine Storage &amp; Handling Toolkit rules</span>
+      <span class="badge">State VFC excursion &amp; loss report templates</span>
+      <span class="badge">Manufacturer medical-information contacts &amp; forms</span>
+      <span class="badge">SMS/voice alerting (e.g., Twilio)</span>
+      <span class="badge">LLM document extraction for logger PDFs &amp; manufacturer letters</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$49/month per storage unit (most clinics have 2–4, so ~$100–$200/mo), including unlimited excursion packets and the audit binder. A $299 one-time "excursion rescue" for non-subscribers who just had an incident and need the report and manufacturer packets built from a logger file today — which doubles as the main acquisition channel. Multi-site and FQHC network plans priced per site with a consolidated compliance dashboard.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Support the three or four most common data-logger brands via file upload/email forwarding only (no live API integrations yet), refrigerator and freezer units only, and 3–5 launch states whose VFC excursion forms are public and stable. Manufacturer contact is packet generation plus a logged outcome — no automated calls. Manual inventory entry with a CSV import from the state IIS. Go to market through state AAP chapters, VFC coordinator trainings, independent-pharmacy groups, and practice-manager communities — and by being the top search result for "vaccine temperature excursion what to do."</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Data-logger vendors stop at the alarm, and EHRs and the state IIS track doses, not refrigerator physics — so the expensive part, the 48 hours after the alarm, belongs to no one. The product's value isn't monitoring (that's commoditized hardware); it's converting a raw temperature trace into the exact paperwork chain that decides whether doses are salvaged, written off, or billed back to the clinic. The buying moment is visceral and dated — a full fridge of vaccine sitting in quarantine with a state deadline ticking — and the "salvaged doses" number is a built-in ROI metric that sells renewals by itself. Once a clinic's inventory, lots, and excursion history live here, it also becomes the natural place to add expiring-lot rotation, re-order timing, and site-visit prep — a wedge into vaccine operations that generic AI assistants and big-practice inventory suites both overlook.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
