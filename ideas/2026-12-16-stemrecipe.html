@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-16 — StemRecipe</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-16</div>
+    <h1>StemRecipe</h1>
+    <p class="pitch">Turns a couple's Pinterest inspiration photos into a stem-by-stem flower recipe, a live-priced wholesale order, and a margin-safe quote — so wedding florists stop underquoting by guesswork.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent wedding and event florists — typically 1–5 person studios doing 20–80 weddings a year at $3K–$25K per event — who quote from client mood boards and buy from wholesalers or direct-from-farm suppliers.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Every wedding inquiry arrives as a Pinterest board or a handful of Instagram screenshots: "we want this centerpiece, this arch, this bouquet." To quote, the florist has to squint at each photo, guess which varieties are in it (is that garden rose or ranunculus? how many stems in that installation?), count stems per piece, multiply by table count, look up wholesale prices that swing wildly by season (peonies in October, garden roses around Valentine's), then add labor and markup. A single proposal takes 2–5 hours, much of it unpaid for inquiries that never book. Worse, the guesses are systematically low: florists routinely discover after placing the order that an arch "needed" 40% more stems than quoted, or that the hero bloom spiked in price between quoting and buying 9 months later. The margin leak is silent, and the industry's dominant pricing advice ("multiply wholesale by 3–3.5x") only works if the wholesale estimate was right in the first place.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Florist pastes a Pinterest board link or drops inspiration images into a new event, and enters the event date, guest count, and quantities (e.g., 18 centerpieces, 1 arch, 1 bridal bouquet, 6 bridesmaid bouquets).</li>
+      <li>A vision model segments each image, identifies likely flower and foliage varieties and colors, and estimates stem counts per piece using a size reference (vase, table, arch dimensions) — showing its guess with confidence and letting the florist correct with one tap ("not ranunculus, it's lisianthus").</li>
+      <li>The system builds a per-piece recipe in the florist's own terms (e.g., "Centerpiece A: 5 garden rose, 7 spray rose, 3 stock, 9 eucalyptus") and suggests seasonal substitutes when a variety is out of season or price-volatile for the event date.</li>
+      <li>Recipes roll up into a total bunch-level shopping list (rounded to how wholesalers actually sell: 10s, 12s, 25s) priced against the florist's uploaded wholesaler price sheets plus a historical seasonal price curve, with a "price risk" flag for blooms that typically spike around that date.</li>
+      <li>Florist sets labor hours and markup; StemRecipe outputs a client-facing visual proposal (inspiration image beside each priced line item) and a margin report showing the buffer built in against price swings.</li>
+      <li>After the event, the florist logs what they actually bought and used; this "actuals" feedback tunes stem-count estimates to their own design style over time.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Pinterest board / image import</span>
+      <span class="badge">Vision model for flower variety ID &amp; stem-count estimation</span>
+      <span class="badge">Wholesaler price-sheet upload (CSV/PDF parsing)</span>
+      <span class="badge">Seasonal availability &amp; historical price dataset</span>
+      <span class="badge">Proposal PDF / shareable web proposal</span>
+      <span class="badge">Later: CRM sync (HoneyBook, Dubsado) &amp; Stripe deposits</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$49/mo Starter (up to 6 active proposals/month), $119/mo Studio (unlimited proposals, price-risk alerts, actuals tracking, 2 seats). Seasonal florists can pause billing in off-months. An optional $15 one-off "quick quote" lets hobbyist or new florists try a single event without subscribing. Pitch the ROI concretely: saving 3 hours per proposal and avoiding one underquoted arch pays for a year.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Weddings only, US market, top ~120 commercially common varieties and foliages (covers most wedding work). Image-to-recipe with mandatory human confirmation, a manual or CSV-uploaded price sheet (no live wholesaler API yet), bunch rounding, markup/labor calculator, and a clean PDF proposal. Skip inventory, delivery scheduling, and CRM integrations for v1. Go to market through florist Facebook groups, floral design educators' communities, and Instagram, offering free proposal teardowns ("we priced your last wedding — here's where you lost margin") as the hook.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Florist software already exists for recipes and proposals, but it starts from a blank form — the florist still does the hard visual translation from photo to stems in their head. The real bottleneck sits at the very first step, and it's a vision problem rather than a chat problem: identifying blooms and counting stems from aspirational photos is exactly what modern image models do well, and the florist's one-tap corrections make it trustworthy without needing perfect accuracy. The second, quieter wedge is time-shifting price risk: weddings are quoted 6–12 months before flowers are bought, so a product that knows which varieties spike around specific dates turns a guess into a priced-in buffer. And the post-event "actuals" loop builds a per-studio stem-count model that gets more accurate with every wedding — a compounding data moat that a generic design tool or chatbot can't replicate.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
