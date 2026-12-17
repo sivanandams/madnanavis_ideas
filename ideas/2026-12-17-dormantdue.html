@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-17 — DormantDue</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-17</div>
+    <h1>DormantDue</h1>
+    <p class="pitch">Reads a small business's QuickBooks or Xero ledger, finds the uncashed checks and stale customer credits that legally belong to the state, and walks the owner through due-diligence letters and the annual unclaimed-property filing before an auditor shows up.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US small and mid-size businesses ($2M–$75M revenue) with payroll, vendor payments, or customer prepayments — especially multi-state employers, medical and dental practices (patient credit balances), property managers (tenant deposits), and B2B distributors (unapplied customer credits). The economic buyer is often the outside CPA or fractional CFO, who serves 20–200 such clients.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Every US state requires businesses to report and remit "abandoned" property — uncashed payroll and vendor checks, unrefunded customer overpayments, gift-card balances, dormant deposits — after a dormancy period of typically 1–5 years, with annual reporting deadlines (many on Nov 1 or Mar 1). Most small businesses have never heard of this. Instead, they quietly write stale checks back to income, which is exactly what state auditors and contingency-fee audit firms look for. Multi-year lookback audits can reach back 10+ years, estimate liability from sample periods, and add interest and penalties that turn a few thousand dollars of forgotten checks into a five- or six-figure assessment. Enterprise tools exist, but they're priced and built for Fortune 1000 compliance teams; small businesses get nothing except a scary letter years later.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Business (or their CPA) connects QuickBooks Online or Xero via OAuth and confirms states of operation and incorporation.</li>
+      <li>DormantDue pulls outstanding checks, voided/reissued checks, unapplied payments, customer credit memos, and journal entries that wrote checks back to income, going back as far as the ledger allows.</li>
+      <li>A rules engine maps each item to a property type and the owner's last known address state (falling back to state of incorporation, per the federal priority rules), then applies that state's dormancy period to classify it as "reportable now," "reportable next cycle," or "not yet dormant."</li>
+      <li>An AI classifier handles the messy part: reading memo fields and payee names to separate real owed property (a former employee's last paycheck) from bookkeeping noise (duplicate entries, checks that were actually cashed but never reconciled), and flags write-offs that look like escheatable property hidden in "other income."</li>
+      <li>For reportable items, it generates state-compliant due-diligence letters with mail-merge and tracks responses; owners who respond get paid directly and drop off the report.</li>
+      <li>At deadline time, it exports a NAUPA-standard report file per state plus a filing checklist and calendar, and keeps an audit-ready log of every decision for future lookbacks.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">QuickBooks Online &amp; Xero APIs</span>
+      <span class="badge">State dormancy &amp; deadline rules table (50 states + DC)</span>
+      <span class="badge">NAUPA standard file format</span>
+      <span class="badge">LLM memo/payee classifier</span>
+      <span class="badge">Address normalization (USPS / CASS)</span>
+      <span class="badge">Print-and-mail API for due-diligence letters</span>
+      <span class="badge">Deadline reminder engine</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$39/month per company (or $390/year) for continuous monitoring and annual filing exports. A one-time $499 "lookback scan" for businesses that want to quantify historical exposure before deciding on a voluntary disclosure agreement (VDA). CPA/fractional-CFO plan at $249/month for up to 25 client entities, with a white-labeled exposure report they can sell as an advisory engagement.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>QuickBooks Online only. Three property types: payroll checks, vendor checks, and customer credit balances. Ten states covering most small-business exposure (DE, CA, NY, TX, FL, IL, NJ, PA, MA, WA). Due-diligence letters as downloadable PDFs rather than integrated mailing; NAUPA export with manual upload to each state portal. Skip gift cards, securities, and payment-in-kind for v1. Go to market through CPA firms and QuickBooks ProAdvisor communities, timed to the pre-November reporting season.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Unclaimed property is a compliance obligation that is almost entirely invisible until it's expensive: it isn't a tax, so tax software ignores it; it isn't a bookkeeping error, so accounting tools don't flag it. Yet the evidence already sits in every small business's ledger as outstanding checks and odd income write-backs. That makes it unusually well suited to a ledger-connected product: no new data entry, a clear dollar figure of exposure on the first scan (a powerful upsell moment), and a hard annual deadline that drives recurring use. The CPA channel matters too. Accountants want proactive advisory services to sell, and "we found $14K of state liability before Delaware did" is a client conversation that sells itself.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
