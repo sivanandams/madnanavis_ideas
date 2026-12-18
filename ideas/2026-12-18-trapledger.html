@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-18 — TrapLedger</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-18</div>
+    <h1>TrapLedger</h1>
+    <p class="pitch">Turns the pile of grease-hauler pump-out tickets that multi-unit restaurant operators collect into a per-location compliance ledger that knows each city's grease-trap ordinance, predicts the next required pump-out, and files the proof before an inspector asks.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Multi-unit restaurant operators and franchisees with roughly 5–60 locations spread across several municipalities or sewer districts — QSR franchisees, regional fast-casual chains, ghost-kitchen operators, and hotel/food-service groups — where a director of operations or facilities manager (not a dedicated compliance team) owns grease-interceptor compliance for every site.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Most U.S. cities and sewer districts run a FOG (fats, oils &amp; grease) pretreatment program under their EPA-delegated authority, and every one sets its own rules: required pump-out frequency (30, 60, 90 days), the "25% rule" (pump when solids + grease reach a quarter of trap depth), manifest retention periods, and whether records must be uploaded to a city portal, mailed, or just kept on-site. Proof lives on a carbon-copy or emailed PDF ticket from whichever hauler serviced the trap, often left in a back-office drawer by a shift manager. When an inspector shows up — or a sewer backup is traced to a restaurant — missing manifests mean fines of $500–$10,000 per violation, surcharges, and in the worst case liability for a sanitary sewer overflow. Operators with sites in 8 jurisdictions are effectively tracking 8 different rulebooks from a shared spreadsheet that is always out of date, and haulers have no incentive to tell you you're overdue at the location they don't service.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Operator adds locations by address; TrapLedger resolves each to its sewer authority and attaches that jurisdiction's FOG rule profile (frequency, 25% rule, retention, filing method), with a confidence flag for anything it had to infer.</li>
+      <li>Each location gets a unique inbound email address and a QR code taped inside the kitchen. Haulers or managers forward the PDF ticket or snap a photo of the paper manifest.</li>
+      <li>Document AI extracts the hauler, date, trap size, gallons removed, measured grease/solids depth, and disposal facility, and flags missing fields an inspector would reject (no signature, no disposal site, no volume).</li>
+      <li>The rules engine computes each site's compliance status and the next due date — combining the fixed-interval rule with a 25%-rule prediction learned from that trap's own fill history — and sends a "book a pump-out by X" alert to the GM and ops lead.</li>
+      <li>Where a city requires electronic submission, TrapLedger prepares the filing (portal-ready upload or emailed packet); everywhere else it keeps a one-click "inspector binder" PDF per location.</li>
+      <li>A portfolio dashboard shows red/amber/green by site, hauler performance (missed visits, ticket completeness), and annual spend per trap, so ops can renegotiate or consolidate hauler contracts.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Municipal FOG ordinances &amp; pretreatment program rules (scraped + curated)</span>
+      <span class="badge">Address → sewer authority mapping (service-area GIS)</span>
+      <span class="badge">Inbound email + mobile photo capture</span>
+      <span class="badge">Document AI for handwritten/PDF manifests</span>
+      <span class="badge">City compliance-portal upload where available</span>
+      <span class="badge">SMS/email alerts; optional Slack/Teams</span>
+      <span class="badge">Later: hauler dispatch APIs, CMMS (e.g. ServiceChannel) work orders</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Per-location subscription: $29/location/month (billed annually), with a 5-location minimum, so a 20-unit franchisee pays about $7K/year — trivially justified by avoiding a single fine or emergency jetting call. A $49/location tier adds hauler-performance analytics and automated city filing. Haulers can get a free white-label portal to push tickets directly, turning them into a distribution channel.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Hand-curate rule profiles for the 50 largest metro FOG programs only (where restaurant density and enforcement are highest), and require manual confirmation of any jurisdiction outside that list. Support email-forward and photo ingestion, the extraction-plus-validation step, the due-date engine with alerts, and the inspector-binder export. Skip direct portal submission and hauler integrations for v1. Go to market through franchisee associations for one or two large QSR brands, restaurant-facilities LinkedIn groups, and partnerships with regional grease haulers who want to look more professional than competitors.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Existing FOG software is sold to the <em>cities</em> to police restaurants, and existing hauler software is sold to the <em>haulers</em> to route trucks — nobody sells the restaurant operator a single view across every jurisdiction and every hauler they use. The moat isn't the OCR; it's the curated, constantly-maintained map of hundreds of hyper-local ordinances, which is boring enough that well-funded restaurant-tech platforms won't build it and valuable enough that it compounds. And the trap-fill history the product accumulates turns a static compliance calendar into a predictive maintenance signal — operators can pump less often where the trap fills slowly (saving money) and sooner where it fills fast (avoiding backups), which makes the product pay for itself rather than merely being an insurance cost.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
