@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-19 — BackDuty</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-19</div>
+    <h1>BackDuty</h1>
+    <p class="pitch">Finds the import duties a DTC brand already paid on goods that later left the country — international orders, returns to suppliers, destroyed stock — and turns thousands of tiny parcels into a filed drawback refund claim.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US-based direct-to-consumer and Amazon brands that import finished goods (roughly $500K–$25M in annual landed imports) and also ship a meaningful slice of orders to Canada, the UK, the EU, or Australia — or send defective lots back to their overseas factory. Think apparel, outdoor gear, home goods, beauty tools and pet products sold via Shopify with a 3PL. Secondary buyer: the small customs brokers and freight forwarders who serve these brands but can't profitably work small drawback claims by hand.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>US customs law lets an importer recover up to 99% of the duties paid on goods that are later exported or destroyed (duty drawback), with a five-year lookback from import. With tariff rates on many consumer goods now far higher than a few years ago, that unclaimed money has gone from a rounding error to a real line on the P&amp;L. But a DTC brand's "exports" don't look like exports: they're thousands of $60 parcels leaving through DHL or FedEx International, each needing to be matched to an import entry by SKU and HTS classification, with proof of export, before a licensed broker can file in ACE. Traditional drawback specialists want large, clean, container-level claims and charge 20–30% contingency; for a brand with 8,000 small international orders a year, nobody will touch it. So the brand simply eats the duty twice — once on import, and again in its international pricing.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Brand connects Shopify (international orders), its 3PL or ShipStation account (shipment records with tracking numbers), and uploads import entry summaries (CBP Form 7501s or an ACE entry-summary report pulled by their broker).</li>
+      <li>The system builds a SKU → HTS code → import-entry ledger, using document AI to read 7501 line items and commercial invoices and reconciling them to the product catalog (flagging SKUs whose classification is ambiguous).</li>
+      <li>Every international order is matched to a qualifying import entry using the allowed rules — direct identification where lot data exists, otherwise substitution by matching 8-digit HTS classification — while enforcing the time windows and first-in, first-out limits so nothing is claimed twice.</li>
+      <li>Carrier tracking and delivery data are pulled automatically to assemble proof-of-export for each parcel; returns-to-vendor and certified destruction of unsellable stock are captured as separate drawback types.</li>
+      <li>A free "lookback scan" shows the estimated refundable amount by year and by drawback type before the brand commits to anything — this is the sales hook.</li>
+      <li>On approval, BackDuty generates a broker-ready claim package (claim lines, supporting schedules, proof-of-export index) and routes it to a partner licensed customs broker for ACE filing, then tracks the claim through liquidation and refund.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">Shopify / Amazon order exports</span>
+      <span class="badge">ShipStation, ShipBob &amp; 3PL shipment APIs</span>
+      <span class="badge">DHL / FedEx / UPS tracking &amp; delivery data</span>
+      <span class="badge">CBP 7501 entry summaries &amp; ACE reports</span>
+      <span class="badge">Harmonized Tariff Schedule (USITC, public)</span>
+      <span class="badge">Document AI for invoices &amp; entries</span>
+      <span class="badge">Partner licensed customs broker for filing</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Contingency fee of 12–15% of refunds actually received (undercutting the 20–30% traditional specialists charge), with no fee if nothing is recovered. After the first lookback claim, convert brands to a $199–$499/mo "continuous drawback" subscription that matches orders monthly and files quarterly at a lower 5–8% contingency. Brokers can white-label the matching engine at a per-claim-line fee.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Shopify + ShipStation only, finished goods only (skip manufacturing drawback, where imported inputs are transformed into new products), and only unused-merchandise substitution plus rejected-merchandise (returns to vendor) drawback. The matching engine and lookback scan are the product; claim filing is done by one partner broker under a revenue share rather than building filing capability or obtaining drawback privileges in-house. Clearly flag, per tariff program, whether duties are drawback-eligible rather than assuming they all are, since eligibility differs by program. Go to market through Shopify Plus agencies, 3PL partner programs, and e-commerce founder communities where tariff costs are a hot topic.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>DTC founders don't think of themselves as exporters, and customs brokers don't think of a pile of 60-dollar parcels as an export program — so the refund sits in a blind spot between both. The hard part isn't legal knowledge; it's a high-volume, low-value matching and evidence-gathering problem (SKU to HTS code to entry to tracking number, times thousands) that is uneconomical by hand and nearly free in software, which is exactly where a small team beats incumbents. The AI earns its keep in unglamorous places — reading messy 7501s and invoices, and reconciling catalog SKUs to tariff classifications — not in a chat window. And the free lookback scan sells itself: it shows a founder a dollar figure they've already paid and can get back, which is a far easier purchase than any "save time" tool.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
