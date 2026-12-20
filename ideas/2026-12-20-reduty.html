@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-20 — ReDuty</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-20</div>
+    <h1>ReDuty</h1>
+    <p class="pitch">Matches a small importer's customs entries against their Shopify and Amazon export orders to find tariff money they can legally claw back through duty drawback, then hands a ready-to-file claim to a licensed broker.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US direct-to-consumer and Amazon brands doing $2M–$30M a year that import finished goods (mostly from China, Vietnam, and India) under their own importer-of-record number and sell a real share of that stock to customers outside the US: Canada, the UK, the EU, and Australia. Their tariff bill went from a rounding error to a six-figure line item over 2025–2026, and they have no trade-compliance staff.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>US duty drawback lets an importer recover up to 99% of the duties paid on goods that are later exported or destroyed, and claims can reach back five years. Tariff stacking (Section 301 plus newer chapter-99 duties) means a brand that ships 10–15% of its units abroad may be leaving $50K–$500K a year unclaimed. Almost none of them file. The paperwork is the problem: every claim has to tie a specific import entry (with its duty lines) to a specific export record (order, carrier tracking, proof of export) by SKU and quantity. That data sits in three systems that don't talk to each other: ACE entry summaries from the broker, the order platform, and the 3PL or carrier. Specialist drawback brokers will do it, but they usually want large volumes and charge 20–30% contingency, and most won't look at a brand whose exports are thousands of small international parcels instead of containers. Eligibility also changes by tariff program. Some chapter-99 duties are excluded from drawback by executive order and others aren't, so even a brand that knows drawback exists can't tell what it's worth.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Brand connects Shopify and/or Amazon (international orders and FBA export-fulfilled orders) and uploads its ACE entry summary reports (ES-003 or similar), or authorizes its customs broker to export them.</li>
+      <li>The engine normalizes each entry down to the duty line: HTS code, chapter-99 add-on codes, duty paid, and import date. Each line is tagged with its drawback eligibility under the current rules for that tariff program, and anything ambiguous is flagged instead of guessed.</li>
+      <li>A SKU-matching layer links import line items to exported order lines. It uses AI to reconcile messy product names, bundles, and variant SKUs back to the HTS-classified import item, and every proposed match gets a confidence score for human review.</li>
+      <li>The engine pulls proof of export: carrier tracking events from carrier and 3PL APIs, plus the electronic export info where it exists. It marks which exports are fully documented and which are missing evidence.</li>
+      <li>Output is a dollar-quantified "recoverable duty" report sorted by claim window, so the oldest money that is closest to the five-year cutoff comes first. Alongside it comes a claim-ready data package (import–export pairings plus supporting documents) in the format a drawback broker needs to file in ACE.</li>
+      <li>The brand picks a partner broker inside the app, signs the required drawback authorizations, and tracks the claim from filed to liquidated to paid. Ongoing exports are matched automatically every month from then on.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">ACE entry summary reports (via broker or ACE portal export)</span>
+      <span class="badge">Shopify / Amazon SP-API order data</span>
+      <span class="badge">Carrier &amp; 3PL tracking APIs (UPS, DHL, ShipBob, etc.)</span>
+      <span class="badge">HTSUS + chapter-99 tariff tables</span>
+      <span class="badge">Drawback-eligibility rules engine per tariff program</span>
+      <span class="badge">AI SKU / product-description matcher</span>
+      <span class="badge">Licensed drawback broker partners for filing</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>The lookback scan is free and shows the recoverable dollar figure up front. That number is the sales pitch. After that, the brand pays a 10–15% success fee on duties actually refunded, about half what traditional drawback brokers charge. The partner broker's filing fee comes out of that share or is billed through. Once the backlog is recovered, brands switch to a subscription ($299–$799/mo by export volume) for continuous monthly matching, which keeps retention from depending on one-off windfalls.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>Unused-merchandise drawback for goods exported in the same condition they were imported, with no manufacturing or substitution. Shopify plus Amazon, and CSV upload for ACE reports. Do one partner broker relationship by hand instead of building ACE filing in-house, since the founder doesn't need a customs license because the broker files. Leave destruction drawback, manufacturing drawback, and the bonded accelerated-payment setup for later versions. Find the first 20 customers through e-commerce operator communities, 3PLs with international shipping programs (they see exactly which clients export), and freight forwarders who want a referral fee.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Drawback has existed since 1789 and is usually thought of as a big-company tool for manufacturers moving containers. That's why the brokers in it ignore the long tail. But the 2018 TFTEA modernization made SKU- and HTS-based matching workable, and the recent tariff surge raised the duty per unit, so a brand's thousands of small cross-border orders now add up to claim-worthy money. The hard part isn't the filing. It's the data join between customs entries and e-commerce exports that nobody owns: the broker sees imports, the 3PL sees shipments, and Shopify sees orders. AI earns its keep on fuzzy SKU-to-HTS reconciliation and evidence gap-finding, not on chat. The five-year reach-back also ages out a little of every brand's money each month, which creates real urgency for an otherwise invisible benefit. Note: eligibility differs by tariff program and the rules have shifted often, so the rules engine has to be maintained and reviewed by a licensed broker. That ongoing maintenance is part of what protects the business from copycats.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
