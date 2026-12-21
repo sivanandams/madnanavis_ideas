@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-21 — OrEqual</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-21</div>
+    <h1>OrEqual</h1>
+    <p class="pitch">AI turns a building spec section and a manufacturer's data sheets into a complete, line-by-line "or-equal" substitution request package before the pre-bid deadline closes.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent manufacturer's representative agencies (2–25 people) that sell commercial building products — doors &amp; hardware, roofing, flooring, HVAC equipment, lighting, plumbing fixtures — and the small specialty subcontractors who bid public and institutional projects (schools, hospitals, municipal buildings) where a competitor's product is the "basis of design."</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>On most commercial projects the architect writes a CSI-format spec naming one or three products. If your product isn't named, the only way in is a formal substitution request (often CSI Form 13.1A), typically due 7–10 days before bid. Each request means reading a 20–60 page spec section, matching every performance requirement, standard (ASTM, UL, ANSI), warranty term and finish against your own data sheets, test reports and certifications, and producing a side-by-side comparison. Reps report spending 3–8 hours per request, and architects reject incomplete ones without comment. Reps track dozens of bids a month, so they quietly skip most of them — every skipped request is a project where their product never had a chance, and a commission that went to the basis-of-design manufacturer.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Rep uploads (or forwards by email) the project spec section PDF and picks a product from their pre-loaded library of data sheets, test reports, certifications and warranty documents.</li>
+      <li>Document AI breaks the spec section into atomic requirements (Part 1 submittals/warranty, Part 2 products/performance/materials, Part 3 execution) and identifies the named basis-of-design product and the substitution deadline and procedure in Division 01.</li>
+      <li>Each requirement is matched against the product library, producing a compliance matrix: <em>Complies</em> (with cited page in the data sheet), <em>Exceeds</em>, <em>Deviates</em> (with plain-language explanation), or <em>Missing evidence</em>.</li>
+      <li>Rep reviews only the flagged rows, adds notes for deviations, and fixes gaps (e.g., uploads a missing fire-test report).</li>
+      <li>OrEqual generates the submittal package: filled substitution request form, compliance matrix, tabbed and bookmarked PDF with highlighted data-sheet excerpts, and a cover letter addressed to the architect.</li>
+      <li>A bid dashboard tracks every request's deadline, status (submitted / approved via addendum / rejected), and win rate by architect and product line.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p>
+      <span class="badge">PDF spec parsing (CSI MasterFormat structure)</span>
+      <span class="badge">Manufacturer product library (data sheets, test reports, UL/ICC-ES listings)</span>
+      <span class="badge">Standards reference index (ASTM/UL/ANSI designations only)</span>
+      <span class="badge">Email-in inbox for bid docs</span>
+      <span class="badge">Plan room feeds (BuildingConnected, ConstructConnect, Dodge) — later</span>
+      <span class="badge">PDF assembly with bookmarks &amp; highlights</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$249/mo per seat for agencies including 15 requests/month, then $20 per additional request; a $49 pay-per-request option for occasional users and subcontractors. A manufacturer tier ($1,500+/mo) lets a brand pre-load and maintain its official product library and push it to all of its independent reps, turning the manufacturer into the distribution channel.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p>One division only — Division 08 (Openings: doors, frames and hardware) — because specs are highly standardized, requirement-dense and substitution-heavy, and door/hardware reps are a tight, reachable community (DHI chapters). Manual PDF upload, manual product library setup (white-glove onboarding of the first 10 agencies), compliance matrix plus generated package, and a simple deadline list. No plan room integrations, no architect-side portal, no multi-division support until accuracy is proven on ~200 real requests.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Construction AI money has gone to general contractors (submittal logs, takeoffs, RFIs) and to architects (spec writing). The people <em>attacking</em> the spec — commissioned reps whose income depends on getting products approved as equals — are ignored, even though their ROI is the most direct in the chain: one approved substitution on a school project can be worth a five-figure commission. The work is structured requirement-to-evidence matching with citations, not chat, and every completed request enriches a proprietary map of how specific architects write specs and which deviations they accept — data that compounds into a "which bids are winnable" ranking no competitor has.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
