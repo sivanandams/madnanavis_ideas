@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-22 — StrokeSheet</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  a { color: var(--accent); }
+  .card p + p { margin-top: 0.7rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-22</div>
+    <h1>StrokeSheet</h1>
+    <p class="pitch">Turns a deposition's case files into a ready-to-load steno dictionary, so court reporters and live captioners get the names and jargon right from the first minute.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Freelance stenographic court reporters who offer realtime, and CART captioners who caption live for deaf and hard-of-hearing people. Start with those taking medical, patent and construction depositions or technical university lectures, where unfamiliar vocabulary is heaviest.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Steno software can only translate words that are in the reporter's dictionary. A new surgeon, drug name or part number comes out as garbage on a screen that attorneys or a deaf student are reading live. So reporters prepare by hand: read the notice and exhibits, list the names and terms, invent a keystroke outline for each, and check that it does not collide with something they already use.</p>
+    <p>Skipping prep moves the cost to later, as cleanup before the transcript can be delivered. Captioning buyers are routinely told to send names, jargon and slides ahead of time, and one Minnesota state rate schedule folds up to an hour of prep per event into the hourly rate at no extra charge. Time saved there goes straight to the captioner.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Reporter exports their personal dictionary once from their steno software and uploads it.</li>
+      <li>For each job, they drop in or forward whatever they have: deposition notice, complaint, expert CV, exhibits, slides or a prior transcript.</li>
+      <li>The app extracts people, companies, drugs, acronyms and technical terms, removes everything the dictionary already covers, and ranks the rest by how likely they are to be spoken.</li>
+      <li>For each remaining term it proposes two or three outlines modelled on the reporter's own habits. A rules engine tests every one against the full dictionary for duplicates and word-boundary clashes, such as a witness named Reed against the verb "read".</li>
+      <li>The reporter accepts, edits or rejects each entry on one keyboard-driven screen. Nothing is added without approval.</li>
+      <li>They download a job dictionary to load in their steno software, plus a one-page practice sheet with the hardest entries first.</li>
+      <li>Afterwards they upload the raw steno notes. The app lists what still failed to translate and learns from it for the next job.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>RTF/CRE dictionary files</strong>, the interchange format most steno software supports. An open-source Python library, rtfcre, reads and writes it, but its last release was in 2021, so expect to fork or replace it.</li>
+      <li><strong>PDF, Word and PowerPoint text extraction</strong>, with OCR for scanned exhibits.</li>
+      <li><strong>Public term lists</strong> for spelling checks: RxNorm for drugs, the NPI registry for clinicians, and court dockets for parties and counsel.</li>
+      <li><strong>A language model</strong> for finding and ranking terms only. Conflict checks stay in ordinary, testable code.</li>
+      <li><strong>Strict confidentiality controls</strong>: per-job encryption, automatic deletion after the job, and no training on uploads. Exhibits can be under protective order.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>$39/month for up to 15 jobs, $69/month unlimited, or $9 for a single job. The first job is free because the reporter can judge the result in minutes. Agencies pay $249/month for ten seats and can send case files straight to the assigned reporter.</p>
+    <p>These are starting prices to test. At $39, 400 subscribers is about $187K a year: a good solo business, not a venture-scale one.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p><strong>Build:</strong> English only, one steno theory, one steno program's RTF/CRE export, PDF and Word uploads, conflict checker, approval screen, dictionary download and practice sheet. Roughly six to eight weeks for one developer working with a reporter.</p>
+    <p><strong>Leave out:</strong> live plug-ins, audio, transcription, scheduling, invoicing and the post-job learning step, which can follow in version two.</p>
+    <p><strong>Validate first:</strong> prepare 20 real jobs by hand for five reporters. Continue only if they accept at least 70% of proposed outlines, save 30 minutes or more per job, and three of the five pay for the next one.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most AI money in this field goes into replacing the stenographer with speech recognition. This sells to the stenographer, and strengthens the thing they compete on: accurate live text.</p>
+    <p>It also looks like a word-list problem but is really a personal one. A glossary is easy to generate; an outline that fits one person's keystroke habits and does not break their existing entries is not. Each reporter's accepted choices make the next job better, which a general chatbot cannot match.</p>
+  </div>
+
+  <div class="card">
+    <h2>Risks &amp; Competition</h2>
+    <ul>
+      <li><strong>Incumbents could add it.</strong> Leading steno programs already suggest briefs and support job dictionaries. The gap is preparing from case documents before the job. My search found no established product doing that end to end, but one vendor site describes a similar AI-agent concept, and I could not open it to check whether it ships.</li>
+      <li><strong>The market is small.</strong> A secondary source puts total US jobs in the occupation, including self-employed, at about 17,700 in 2024, and not all of them are stenographers. BLS projects little or no growth through 2035.</li>
+      <li><strong>Late or missing paperwork.</strong> Some jobs arrive with only a caption page, so the tool must still help with names alone.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.bls.gov/ooh/legal/court-reporters.htm">BLS: court reporters and simultaneous captioners</a> (outlook; read through search results)</li>
+      <li><a href="https://voxbooster.com/blog/court-reporting-statistics-2026">Court reporting statistics 2026</a> (secondary source, read through search results; job-count figure not checked against BLS)</li>
+      <li><a href="https://mn.gov/deaf-hard-of-hearing/communication-access/cart">Minnesota: CART guidance on sending materials ahead</a></li>
+      <li><a href="https://plover.readthedocs.io/en/latest/dict_formats.html">Plover: steno dictionary formats</a></li>
+      <li><a href="https://pypi.org/project/rtfcre/">rtfcre Python library</a></li>
+      <li><a href="https://completeaitraining.com/ai-agents/agent/case-word-list-prep/">Similar AI-agent concept</a> (not opened)</li>
+    </ul>
+    <p style="margin-top:.7rem">Pricing, time savings, build estimate and validation thresholds are my own assumptions, not sourced figures.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
