@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-23 — StoneProof</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-23</div>
+    <h1>StoneProof</h1>
+    <p class="pitch">Pre-engraving error checks for headstone dealers: compare the layout with the family’s documents and the cemetery’s rules before anything is cut in granite.</p>
+  </header>
+
+  <section class="card">
+    <h2>Target Customer</h2>
+    <p>Independent monument retailers in the US and Canada with 1–10 staff, selling roughly 100–600 memorials a year. The buyer is the owner, who usually also checks the layouts. The trade is small and reachable: <a href="https://www.everplans.com/articles/guide-purchasing-a-headstone-or-grave-marker">one guide</a> puts the Monument Builders of North America at 540 member builders (undated figure).</p>
+  </section>
+  <section class="card">
+    <h2>Pain Point</h2>
+    <p>A headstone order passes through a handwritten form, a death certificate, family emails, a drafted layout and a stencil file. The same name and dates are retyped at several steps, and the last one is permanent. A wrong digit means a repair or a new stone, a second setting trip, and a grieving family who may call the local news. Real disputes turn on exactly this: <a href="https://www.wral.com/story/10730813/">a North Carolina family and dealer</a> disagreed over which date had been supplied. A family signature does not catch the mistake, because people skim proofs when they are grieving. A second loss comes from cemeteries, which set their own rules on size, material and base, so a correctly engraved stone can still be turned away.</p>
+  </section>
+  <section class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The dealer forwards the order form, death certificate or obituary, and the layout PDF to a job-specific email address, or drags them in.</li>
+      <li>Vision models extract every name, date and relationship from each document separately. Each value keeps a link to the crop it came from.</li>
+      <li>Fixed rules, not a model, compare the values: character-by-character spelling, date validity, stated age against dates, accents, and whether the layout matches the source.</li>
+      <li>The dealer sees a one-page red/amber/green report with both source crops beside every mismatch, and resolves each one.</li>
+      <li>The layout size and material are checked against that cemetery’s saved rule card.</li>
+      <li>The family gets a mobile page that asks them to confirm one fact at a time, such as “Is the middle name spelled M-A-R-G-U-E-R-I-T-E?”, instead of one Approve button.</li>
+      <li>When the final cut file is exported, StoneProof compares it with the approved version. Any change blocks the release certificate.</li>
+    </ol>
+  </section>
+  <section class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>Customer files:</strong> order forms, certificates, obituaries, and layout or stencil exports in PDF and image form.</li>
+      <li><strong>Cemetery rule cards:</strong> built from published rules and PDFs, each with a source and a last-confirmed date. The dealer confirms a card before it is used.</li>
+      <li><strong>Services:</strong> a vision/OCR model, inbound email, SMS and e-signature.</li>
+      <li><strong>Later:</strong> QuickBooks and existing monument order trackers.</li>
+      <li><strong>Privacy:</strong> redact Social Security numbers on upload and delete certificates after the job closes.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Pricing Model</h2>
+    <p>$99/month for up to 15 jobs, $199/month for up to 50, then $5 per extra job. The first 10 checks are free and run on past orders, so the dealer sees what would have been caught. For comparison, a full order tracker for this trade is <a href="https://www.getapp.com/operations-management-software/a/stonespot/">listed from $299/month</a>. These prices are a starting hypothesis: if one avoided remake costs a dealer $2,000, it covers 20 months of the entry plan.</p>
+  </section>
+  <section class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>In:</strong> English inscriptions, flat and upright markers, PDF/image layouts, the mismatch report, the family confirmation page and the approved-versus-final comparison.</li>
+      <li><strong>Cemetery rules:</strong> only the 20 or so cemeteries used by the first five dealers, entered by hand.</li>
+      <li><strong>Out:</strong> layout design, native CAD files, quoting, inventory, and Hebrew or other non-Latin scripts. Those go to a human reader.</li>
+      <li><strong>Build estimate:</strong> 6–8 weeks for one developer.</li>
+      <li><strong>Test before building:</strong> ask five dealers for 50 completed jobs each and check them by hand with off-the-shelf OCR. Continue only if several dealers can name a remake from the past two years and at least three will prepay.</li>
+    </ul>
+  </section>
+  <section class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Monument software already exists. <a href="https://stonespot.com/">StoneSpot</a> and <a href="https://www.capterra.com/p/10263233/MonuDesk/">MonuDesk</a> track orders and approvals, so another order tracker would be a poor bet. They show that an approval happened. StoneProof checks whether the approved words are true to the source documents, and whether the file being cut is still the approved one. It can sit beside either tool. The AI only reads documents; plain rules make the comparison, which makes each flag explainable. Over time the confirmed cemetery rule cards become a dataset that is tedious to copy.</p>
+  </section>
+  <section class="card">
+    <h2>Biggest Risks</h2>
+    <ul>
+      <li><strong>Small market:</strong> 200 dealers at about $150/month is $360K a year. That suits a solo founder, not a venture-backed company. Bronze plaques, trophies and architectural signage are natural extensions.</li>
+      <li><strong>Incumbents could add it:</strong> TributeIQ already advertises inscription accuracy. A partnership or fast proof of caught errors matters more than features.</li>
+      <li><strong>False confidence:</strong> a source document can itself be wrong. The product must report “matches the sources”, never “correct”, and dealers still make the final call.</li>
+    </ul>
+  </section>
+
+  <footer>Market size, remake cost and build time are planning assumptions, not measured figures. Competitor details come from public listings checked 2026-12-23.</footer>
+</main>
+</body>
+</html>
