@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-24 — BoltCheck</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-24</div>
+    <h1>BoltCheck</h1>
+    <p class="pitch">Gives small furniture makers an exact, approved yardage figure for any customer-supplied fabric, calculated from the real cut pieces and pattern repeat.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target customer</h2>
+    <p>Custom and contract furniture makers with roughly 10–100 employees (banquettes, lounge seating, hospitality and healthcare chairs) that accept <strong>COM</strong>, meaning “customer’s own material”: fabric the designer buys elsewhere and ships to the factory. The buyer is the owner or operations manager. The daily user is the customer-service person who answers “how many yards do I need?”</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain point</h2>
+    <p>Published COM charts usually assume plain 54-inch fabric. Anything patterned, directional, narrow or railroaded needs an adjustment, typically a blanket multiplier or a manual check by the cutting room. Quote low and the job stalls while someone buys more fabric, possibly from a different dye lot. Quote high and the designer pays for expensive cloth that ends up as scrap.</p><p style="margin-top:.7rem">Even large manufacturers leave a gap. Kimball International’s public seating calculator bases its figures on 54-inch fabric and treats any repeat over 18 inches as zero, so those fabrics need a separate check. Smaller makers often have only a PDF chart and an inbox.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP workflow</h2>
+    <ol>
+      <li><strong>Set up each frame once.</strong> The maker uploads its cut list or DXF pattern pieces and marks which pieces must match, which must be centered, and which can be rotated.</li>
+      <li><strong>Receive the request.</strong> A designer or rep picks the model and quantity on a branded link, then pastes a fabric URL or uploads the spec sheet.</li>
+      <li><strong>Read the fabric spec.</strong> AI extracts usable width, horizontal and vertical repeat, direction, nap and content, and shows the source text beside each value. Missing values become a question to the designer, never a guess.</li>
+      <li><strong>Calculate the layout.</strong> A deterministic nesting engine places the actual pieces on the actual repeat. It returns yardage for the full order quantity and a picture of the layout.</li>
+      <li><strong>Approve.</strong> The cutting room accepts or adjusts the number. The designer receives a dated approval PDF stating the assumptions and the yardage.</li>
+      <li><strong>Check on arrival.</strong> Receiving enters the measured yardage, width and repeat. Any mismatch is flagged before the fabric is cut.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data and integrations needed</h2>
+    <ul>
+      <li>Cut lists, DXF files or measured piece dimensions from the manufacturer</li>
+      <li>Fabric spec sheets and product pages supplied by the user, with every confirmed fabric saved to a reusable library</li>
+      <li>Email intake and PDF output, with CSV export for the order system</li>
+      <li>Actual yardage used per job, to calibrate each frame’s allowance</li>
+      <li>Later: QuickBooks, furniture ERP systems, and textile-brand data feeds</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing model</h2>
+    <ul>
+      <li><strong>Setup:</strong> $750 one time, including 15 digitized frames</li>
+      <li><strong>Shop:</strong> $149/month for 50 active frames and 100 requests</li>
+      <li><strong>Factory:</strong> $349/month for unlimited requests, a branded portal and receiving checks</li>
+      <li>Designers and reps always use it free</li>
+    </ul><p style="margin-top:.7rem">These are starting prices to test, not validated ones. One avoided shortage on a high-end fabric could plausibly cover a month.</p>
+  </div>
+
+  <div class="card">
+    <h2>First version scope</h2>
+    <p><strong>Build in 6–8 weeks:</strong> rectangular piece dimensions, one fabric per item, straight-match repeats, railroaded or up-the-roll layouts, spec extraction, a human approval step and the PDF.</p><p style="margin-top:.7rem"><strong>Leave out:</strong> leather hides, half-drop repeats, curved-piece nesting, photo-based estimates, cutting-machine output and ERP sync.</p><p style="margin-top:.7rem"><strong>Test before building:</strong> ask five makers for 20 past patterned COM orders each. Compare the quoted yards, the yards actually used and the engine’s result in a spreadsheet prototype. Continue only if the engine beats their chart without under-quoting, and at least two makers pay for setup.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What makes it non-obvious</h2>
+    <p>The tempting product is “photograph a sofa, get a yardage estimate” for upholstery shops. That is hard to make accurate, and shop tools such as StitchDesk already offer yardage calculation there. A furniture <em>manufacturer</em> has an easier version of the problem: its frames repeat, so the pieces are measured once and every later fabric becomes a solvable layout. AI handles only the messy spec sheets, while geometry produces the number people rely on.</p><p style="margin-top:.7rem">Each request also puts the product in front of a designer who works with other makers, which gives a solo founder a built-in referral path.</p>
+  </div>
+
+  <div class="card">
+    <h2>Main risks</h2>
+    <ul>
+      <li><strong>Liability for a wrong number.</strong> Keep the cutting-room approval mandatory and state the assumptions on every PDF.</li>
+      <li><strong>Setup effort.</strong> Many small shops may not have clean cut lists, so onboarding could be slow. Charge for it.</li>
+      <li><strong>Existing alternatives.</strong> Lectra serves industrial cutting rooms, large brands build their own calculators, and StitchDesk could move upmarket. The opening is the request-to-approval step for mid-size makers.</li>
+      <li><strong>Unproven volume.</strong> The number of target makers and their patterned COM orders per month still need checking in interviews.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <p>Checked through web search summaries on 2026-12-24, not a full competitor review.</p><ul>
+      <li><a href="https://www.kimballinternational.com/com-yardage-calculator">Kimball International seating COM yardage calculator</a></li>
+      <li><a href="https://api.onetimepim.com/v1/media/203/fabrication_guide.pdf">Manufacturer COM guide using repeat multipliers</a></li>
+      <li><a href="https://stitchdesk.com/stitchdesk-features">StitchDesk features</a></li>
+      <li><a href="https://www.lectra.com/en/furniture/production">Lectra furniture production</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
