@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-25 — TuskCheck</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  a { color: var(--accent); }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 0.8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-25</div>
+    <h1>TuskCheck</h1>
+    <p class="pitch">Pre-publication screening that finds restricted wildlife material in a regional auction house's catalog, and shows which bidders' states each lot can't be sold or shipped to.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent US auction houses with roughly 2–15 staff that run monthly or weekly estate, antique and Asian-art sales of 300–1,000 lots and take online bids from every state. The buyer is the owner or catalog manager. They have no in-house counsel or natural-materials specialist, unlike the largest houses.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Estate consignments are full of regulated material nobody asked about: ivory netsuke and piano keys, tortoiseshell boxes, feathered headdresses, coral, big-cat and marine-mammal pieces. A cataloger writing hundreds of descriptions against a deadline has minutes per lot. The rules don't collapse into one checklist:</p>
+    <ul>
+      <li>Federal law has an antique exemption for endangered-species items at least 100 years old, but the seller needs evidence to support it.</li>
+      <li>Several states are stricter than federal law. New York, for example, limits its antique exemption to items that are less than 20% ivory.</li>
+      <li>Eagle feathers can't be sold at any age, so "it's antique" is the wrong defense.</li>
+    </ul>
+    <p>The cost of a miss is real. In May 2026 a Washington auction company was sentenced to two years' probation, a $10,000 fine and a $2,000 wildlife penalty over the sale of one carved ivory figurine. Even without a prosecution, a missed lot means a canceled sale, an angry consignor and an unshippable item.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The cataloger exports the draft sale as a CSV plus a photo folder, and uploads both.</li>
+      <li>Text and image models flag suspect lots. They look for euphemisms ("ox bone", "carved natural material"), object types that are often ivory or shell, and visual cues. Most lots pass without anyone touching them.</li>
+      <li>Each flagged lot opens a short task: take a close-up of the base or end grain, measure the piece, estimate the restricted share, and attach provenance.</li>
+      <li>The cataloger records the material. The model never declares something "not ivory"; it only asks for evidence or recommends an expert.</li>
+      <li>A versioned rules table, not an AI model, returns a result per lot: clear, sell with restrictions, hold for review, or do not sell. It lists blocked destination states and cites the rule.</li>
+      <li>TuskCheck exports corrected lot notes, a list of blocked ship-to states, a consignor letter requesting documents, and a dated evidence file.</li>
+      <li>After the sale, the winning-bidder list is checked against those restrictions before invoices go out.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>Catalog data:</strong> CSV and image exports from the house's auction software. No API is needed at first.</li>
+      <li><strong>Rules:</strong> federal wildlife statutes, CITES appendices and state ivory and wildlife laws, encoded by hand and reviewed by a wildlife-trade attorney.</li>
+      <li><strong>Reference images:</strong> public identification guides, licensed photos, and past lots whose material an expert has confirmed.</li>
+      <li><strong>Models:</strong> an off-the-shelf vision-language model for triage, tuned to over-flag.</li>
+      <li><strong>Later:</strong> direct links to auction platforms and shippers, and a paid referral network of material appraisers.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>These are starting hypotheses to test, not benchmarks.</p>
+    <ul>
+      <li><strong>Per sale:</strong> $79 for up to 500 lots, for occasional use.</li>
+      <li><strong>House:</strong> $199/month for up to 2,500 lots, with evidence files and bidder checks.</li>
+      <li><strong>Multi-room:</strong> $449/month for higher volume, several users and custom rules.</li>
+    </ul>
+    <p>At $199/month, 100 houses is about $239K a year. Offer a free scan of one past catalog as the sales demo.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>Build:</strong> CSV and photo upload, a flag queue, evidence capture, and a PDF and CSV export.</li>
+      <li><strong>Cover:</strong> elephant ivory, tortoiseshell, and eagle and migratory-bird feathers, under federal law plus New York, New Jersey, California and Washington. Any other state shows "not covered", never "clear".</li>
+      <li><strong>Leave out:</strong> export permits, rosewood, firearms, species authentication and live platform integrations.</li>
+      <li><strong>Validate first:</strong> hand-screen past public catalogs from 20 houses and send each owner their results privately. Continue if at least 5 pay for a next-sale scan.</li>
+      <li><strong>Main risks:</strong> a missed lot, and being taken for legal advice. Measure the miss rate on expert-labeled lots before charging, have the attorney sign off on each rule, and state plainly that the house makes the final call.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Wildlife-detection AI is mostly built for the other side: investigators, conservation groups and big marketplaces looking for traffickers. The honest small seller who simply didn't recognize the material is overlooked. A brief search found research prototypes and marketplace moderation tools, but no product aimed at auction houses. That is an early signal, not proof of an empty market.</p>
+    <p>The harder insight is that identifying the material is only half the job. The same lot can be sellable to one bidder and off-limits to another, so the valuable output is a per-lot, per-state decision with evidence attached. That turns a one-off image check into a step in every sale, and the archive of expert-confirmed lots becomes data a generic chatbot doesn't have.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sources &amp; Confidence</h2>
+    <p>Read as search excerpts, because the original pages weren't reachable from this run. Check the primary text before building any rule.</p>
+    <ul>
+      <li><a href="https://www.atg.wa.gov/news/news-releases/thurston-county-business-pleads-guilty-illegal-sale-elephant-ivory-figurine">Washington Attorney General: 2026 ivory figurine case</a></li>
+      <li><a href="https://dec.ny.gov/sites/default/files/2026-11/ivoryfaqs.pdf">New York DEC: ivory FAQ</a></li>
+      <li><a href="https://www.fws.gov/carp/sites/default/files/documents/What%20Can%20I%20Do%20With%20My%20Ivory_%20%281%29.pdf">US Fish &amp; Wildlife Service: What Can I Do With My Ivory?</a></li>
+      <li><a href="https://arxiv.org/abs/2509.06585v1">2025 research prototype for detecting wildlife products in photos</a></li>
+    </ul>
+    <p>The eagle-feather rule, customer profile and workload figures come from general knowledge and weren't checked in this run.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
