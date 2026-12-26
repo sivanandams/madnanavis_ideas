@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-26 — BrailleProof</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-26</div>
+    <h1>BrailleProof</h1>
+    <p class="pitch">Preflight for ADA sign shops: upload the final production art and the approved sign schedule, and catch wrong braille, missing rooms and out-of-spec spacing before anything is cut.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Small architectural sign fabricators and wholesale ADA sign makers (roughly 3–40 people) producing room-sign packages for schools, clinics, hotels and offices. The buyer is the owner or production manager; the daily user is the prepress designer, who usually does not read braille.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>A building package can hold hundreds of near-identical signs, each with its own room number, name and braille. Room names change through several revisions, and the braille is often a separate line of dots that must be regenerated each time. If someone edits the print but not the dots, the sign looks fine to everyone in the shop.</p>
+    <p style="margin-top:.7rem">The rules invite mistakes too. Federal standards call for contracted (Grade 2) braille and limit where capitals are indicated, while California allows less latitude on dot spacing. A mistake found after installation means remaking the sign, paying for another site visit, and possibly delaying the closeout. How often this happens, and what it costs, is the main assumption to test with real shops.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The designer uploads the approved message schedule (Excel or CSV) and the production art (vector PDF or SVG), then picks federal or California rules.</li>
+      <li>The app finds each sign panel, reads the print text, and locates the braille from the actual dot positions, so it works even when the braille has been converted to outlines.</li>
+      <li>A rules engine translates the approved text to contracted braille and compares it cell by cell with the dots on the art. It also measures dot spacing, character height and the gap below the text.</li>
+      <li>Every panel is matched to the schedule to flag missing, duplicate, extra or outdated signs.</li>
+      <li>AI handles only the messy parts: mapping odd spreadsheet columns, and spotting likely proper names where capitals are a judgment call. It never decides whether the braille passes.</li>
+      <li>The designer clears each flag against a side-by-side view and exports a marked-up PDF plus a dated proof report for the job file. Uncertain translations go to a qualified braille proofreader.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p><span class="badge">ADA Standards §703 rules</span>
+      <span class="badge">California Building Code 11B-703</span>
+      <span class="badge">BANA signage guidelines</span>
+      <span class="badge">liblouis open-source braille translator</span>
+      <span class="badge">Vector PDF / SVG parser</span>
+      <span class="badge">Excel / CSV import</span>
+      <span class="badge">Contract braille proofreader</span></p>
+    <p style="margin-top:.7rem">No customer system integration is needed for launch. Before shipping, check the liblouis licence terms (mostly LGPL) and confirm every rule against the current official text.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <ul>
+      <li><strong>Per job:</strong> $39 for up to 100 signs, $99 for up to 500.</li>
+      <li><strong>Shop plan:</strong> $149/month for unlimited automated checks and saved rule profiles.</li>
+      <li><strong>Human proof add-on:</strong> $75 and up, passed largely to the proofreader.</li>
+    </ul>
+    <p style="margin-top:.7rem">These are starting hypotheses. The pitch is simple: one avoided batch remake should cover months of the plan. About 70 shops on the monthly plan would be roughly $10K in monthly revenue.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p><strong>Build:</strong> English room signs only, clean vector files only, two rule profiles, schedule matching, dot decoding, spacing checks and a marked-up PDF.</p>
+    <p style="margin-top:.7rem"><strong>Leave out:</strong> sign design, floor-plan reading, photo inspection of installed signs, mounting-height checks, other languages, and any promise of “certified ADA compliance.” Finished dot height and shape still need a physical check.</p>
+    <p style="margin-top:.7rem"><strong>Test first:</strong> offer 10 shops a free check of a completed job, done semi-manually. Continue if at least 3 have an error they would have paid to catch and 2 prepay for their next job. If the files come back clean, drop the idea.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Braille translation looks like a solved problem, and generating it largely is. The gap is <em>independent verification of the finished file</em>, after copy-paste, late revisions and outlining have had their chance to break it. Most shops cannot see that error because nobody there reads the output.</p>
+    <p style="margin-top:.7rem"><strong>Existing competition:</strong> SignAgent manages sign programs and translates braille, and Nova Polymers offers ADA design software. BrailleProof should sit after those tools, accept anyone’s files, and avoid competing on design. The main risk is that they add a similar check, so the defence is broad file support and a growing library of real production errors.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.brailleauthority.org/signage/">BANA braille signage guidelines</a></li>
+      <li><a href="https://www.access-board.gov/ada/chapter/ch07">U.S. Access Board, ADA Chapter 7</a></li>
+      <li><a href="https://www.corada.com/documents/2022CBCPG/11b-703-3-braille">California 11B-703.3</a></li>
+      <li><a href="https://signagent.com/braille-implementation-for-signage-wayfinding/">SignAgent on braille</a></li>
+      <li><a href="https://novapolymers.com/ada-design-software/">Nova Polymers ADA design software</a></li>
+      <li><a href="https://github.com/liblouis/liblouis/wiki/SFC_Questionnaire">liblouis licensing</a></li>
+    </ul>
+    <p style="margin-top:.7rem">Reviewed through search summaries, not full documents. The competitor scan was brief; remake costs, demand and prices are unverified.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
