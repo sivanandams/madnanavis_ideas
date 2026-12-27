@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-27 — CutoutCheck</title>
+<style>
+  :root {
+    --bg: #faf8f6;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #a3431a;
+    --accent-soft: #f7e3d8;
+    --border: #e8e0da;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151210;
+      --card-bg: #1e1916;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #ee9a6c;
+      --accent-soft: #3a251a;
+      --border: #38302b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151210; --card-bg: #1e1916; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #ee9a6c; --accent-soft: #3a251a; --border: #38302b;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf8f6; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #a3431a; --accent-soft: #f7e3d8; --border: #e8e0da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-27</div>
+    <h1>CutoutCheck</h1>
+    <p class="pitch">A pre-production check for custom cabinet shops: compare every appliance’s exact model spec with the shop drawings, and catch openings and panels that won’t fit before the wood is cut.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Custom cabinet shops of roughly 3–25 people that build high-end kitchens with built-in and panel-ready appliances. The buyer is the owner; the daily user is the drafter or project manager who releases jobs to the shop floor.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>One kitchen can involve six to ten appliances from several brands, each with its own PDF for opening size, panel size, door swing, ventilation and outlet position. A small change to a model suffix can change those numbers, and clients often swap appliances after the drawings are approved.</p>
+    <p style="margin-top:.7rem">On trade forums, one cabinetmaker with 23 years’ experience says about one kitchen in four has a problem like this, with nobody willing to take responsibility. Another describes a range hood spec that was 2 inches off and forced a cabinet rebuild. A retailer puts replacement custom panels at $2,000–$5,000 or more. These are anecdotes, not industry data, but they describe an expensive and recurring dispute.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The drafter uploads the appliance schedule and the shop-drawing PDF.</li>
+      <li>The app validates each full model number, flags incomplete ones, and finds the manufacturer’s spec PDF. If it can’t, the drafter uploads it.</li>
+      <li>AI extracts the key dimensions from the spec into a fixed form. Each number links to the spot on the page it came from, and the drafter confirms it before use.</li>
+      <li>The drafter clicks each appliance opening on the drawing, and the app proposes the matching dimensions to confirm.</li>
+      <li>Ordinary rules, not AI, compare the two: width, height, depth, panel size and weight, side clearance and air path. Each result reads pass, conflict or missing information.</li>
+      <li>The shop sends the client or designer a one-page sign-off listing exact models and spec revisions. If a model later changes, the app shows which cabinets are affected and drafts a change-order note.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <p><span class="badge">Manufacturer spec PDFs</span>
+      <span class="badge">Appliance schedule (PDF / Excel)</span>
+      <span class="badge">Shop-drawing PDFs</span>
+      <span class="badge">Document-extraction AI</span>
+      <span class="badge">Spec change monitoring</span>
+      <span class="badge">E-signature</span></p>
+    <p style="margin-top:.7rem">Working from PDFs avoids integrating with Cabinet Vision or Mozaik at launch. Check each manufacturer’s terms before collecting or storing its documents; linking to the source and accepting customer uploads is the safer start.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <ul>
+      <li><strong>Per kitchen:</strong> $49, including re-checks when a model changes.</li>
+      <li><strong>Shop plan:</strong> $179/month for up to 10 kitchens and a saved tolerance profile.</li>
+      <li><strong>Launch offer:</strong> first completed kitchen checked free.</li>
+    </ul>
+    <p style="margin-top:.7rem">These prices are hypotheses to test. Around 56 shops on the monthly plan would bring in about $10K a month. Avoiding one $2,000 panel remake would pay for roughly 11 months.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <p><strong>Build:</strong> refrigerators, dishwashers and wall ovens from five common premium brands; US models; PDF input; human-confirmed dimensions; conflict report and sign-off page.</p>
+    <p style="margin-top:.7rem"><strong>Leave out:</strong> kitchen design, CNC output, automatic drawing edits, electrical or gas code checks, appliance sales, and any guarantee of fit. Site measurements and the manufacturer’s current instructions still govern.</p>
+    <p style="margin-top:.7rem"><strong>Test first:</strong> run 10 shops’ next kitchens by hand, with a spreadsheet behind the scenes. Continue if at least 3 checks find a conflict the shop had missed and 3 shops pay for a second one. Otherwise, drop it.</p>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Cabinet software helps people design and cut, so appliance fit looks like a solved feature. The gap is the <em>handoff</em>: the appliance dealer has the model list, the designer has the drawing, and the shop pays when they disagree. The valuable product is a dated record of who approved which model and spec, with the fit check as the reason to open it.</p>
+    <p style="margin-top:.7rem"><strong>Existing alternatives:</strong> 2020 Design offers large manufacturer catalogs, and Sub-Zero’s free Reveal tool produces cabinet and panel specs for its own group’s brands. CutoutCheck should work across brands and check drawings made in any software.</p>
+    <p style="margin-top:.7rem"><strong>Main risks:</strong> a wrong extracted number could cause the very remake it should prevent, so source links and human confirmation are essential. Shops may also feel their own checklist is good enough, which is what the manual test needs to settle.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.woodweb.com/knowledge_base/Appliance_Size_Specifications_Rant.html">WoodWeb: Appliance Size Specifications Rant</a></li>
+      <li><a href="https://www.woodweb.com/knowledge_base/Communication_and_Adjustment.html">WoodWeb: Communication and Adjustment in Cabinet Installation</a></li>
+      <li><a href="https://build-construct.com/building/the-trouble-with-modern-kitchen-appliances-installation-challenges-builders-must-navigate/">Build-Construct: appliance installation challenges and model suffixes</a></li>
+      <li><a href="https://blog.yaleappliance.com/48-inch-refrigerator-replacement-problems">Yale Appliance: panel replacement costs</a></li>
+      <li><a href="https://subzero-wolf.com/assistance/answers/multi-brand/reveal-specification-tool">Sub-Zero: Reveal specification tool</a></li>
+      <li><a href="https://cabinetboost.com/best-cabinet-design-software">CabinetBoost: cabinet software comparison</a></li>
+    </ul>
+    <p style="margin-top:.7rem">Reviewed through search summaries, not full pages. The competitor scan was brief and may have missed a direct rival; market size, demand and prices are unverified.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
