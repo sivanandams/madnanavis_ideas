@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-28 — CutTrue</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 0.7rem; }
+  .scroll { overflow-x: auto; margin-top: 0.8rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-28</div>
+    <h1>CutTrue</h1>
+    <p class="pitch">Upload a draft quilt pattern and get back every yardage, cutting and piece-count error, in every size, before customers cut into their fabric.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent quilt pattern designers who sell PDF or printed patterns in several sizes and release new ones regularly. The second segment is the freelance tech editors who check those patterns by hand, and fabric companies that commission free project sheets for each new collection.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>One pattern can carry hundreds of linked numbers: strip widths, pieces per strip, block counts, yardage and binding, repeated for each size. Change one block late in the draft and any of them can go stale. The buyer finds the mistake after cutting, when the fabric may be sold out.</p>
+    <ul>
+      <li><strong>The errors reach print.</strong> Tula Pink, Elizabeth Hartman, C&amp;T Publishing, McCall's Quilting and others maintain public corrections pages, with yardage and cutting mistakes among the entries.</li>
+      <li><strong>People already pay to prevent them.</strong> Published quilt tech-editing rates run about $25–$45 an hour. One editor says most patterns take 2 to 4 hours; another quotes 5 to 10 business days.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The designer uploads the draft PDF and confirms the assumptions: usable fabric width, seam allowance and binding width.</li>
+      <li>AI reads the instructions and tables into a structured cut list. Each number links back to its place on the page.</li>
+      <li>The designer confirms any value the AI was unsure about.</li>
+      <li>Ordinary code, not AI, recalculates everything: pieces per strip, strips needed, yardage, block and quilt size, and binding length.</li>
+      <li>The report marks each mismatch on the PDF, shows the arithmetic and suggests a fix.</li>
+      <li>After edits, the designer uploads again and sees only what changed.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Example Report</h2>
+    <p>An invented 60" × 72" throw, assuming 40" of usable fabric width:</p>
+    <div class="scroll"><table>
+      <tr><th>Pattern says</th><th>Recalculated</th><th>Result</th></tr>
+      <tr><td>Cut 7 strips at 3½" to make 80 squares</td><td>11 squares per strip × 7 = 77</td><td>3 squares short. Needs 8 strips.</td></tr>
+      <tr><td>Binding: ⅜ yard, 2½" strips</td><td>264" perimeter + 10" to join = 274", so 7 strips, or 17½" of fabric</td><td>⅜ yard is 13½" and yields 5 strips. Needs ½ yard.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Data / Integrations Needed</h2>
+    <ul>
+      <li>PDF text and layout extraction, plus a vision model for tables and cutting diagrams.</li>
+      <li>A rules library for quilt math: strip cutting, half-square triangles, flying geese, binding and backing.</li>
+      <li>A test set of published patterns paired with their errata, used with permission, to measure how many known errors are caught.</li>
+      <li>Stripe for payments. No other integrations are needed at launch.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>These are starting prices to test, not validated ones.</p>
+    <ul>
+      <li><strong>Per pattern:</strong> $19, covering all sizes and unlimited re-checks for 30 days.</li>
+      <li><strong>Designer:</strong> $29 a month for up to 4 patterns.</li>
+      <li><strong>Editor or publisher:</strong> $79 a month for up to 20 patterns, with exportable reports.</li>
+    </ul>
+    <p>At $19, a check costs less than one hour with most editors. It should be sold as the pass before a human edit, since it won't judge clarity or test-sew a block.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>In:</strong> English text PDFs, inches, and rotary-cut patterns made of squares, rectangles, half-square triangles and flying geese. Checks cover cut counts, yardage, binding and finished size.</li>
+      <li><strong>Out:</strong> appliqué, foundation paper piecing, curves, directional prints, metric, and any pattern-writing features.</li>
+      <li><strong>Validate first:</strong> check 20 drafts by hand with a spreadsheet for 10 designers. Continue if at least 5 pay for a second pattern.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Quilt software mostly helps people <em>design</em> a quilt and generate its numbers. CutTrue audits the <em>finished document</em>, where hand edits, copy-paste and late changes introduce errors. It works like a compiler: AI only translates the prose, and plain arithmetic decides what is wrong, so every flag can be checked.</p>
+    <p>Tech editors look like the competition but could be the best sales channel, because the tool clears the tedious math and leaves them the judgment work.</p>
+  </div>
+
+  <div class="card">
+    <h2>Competition and Risks</h2>
+    <ul>
+      <li><strong>Closest tools:</strong> Mathless Quilts generates cutting instructions for pattern writers, and Quiltographer extracts steps and measurements from uploaded PDFs. Neither appeared to audit a draft for errors, but either could add it.</li>
+      <li><strong>Similar products next door:</strong> math checkers for crochet patterns already exist. That supports the approach and shows it can be copied.</li>
+      <li><strong>Small market:</strong> many designers are part-time and price-sensitive. This looks more like a solo-founder income than a venture-scale business.</li>
+      <li><strong>Trust:</strong> a missed error or a stream of false alarms would hurt quickly. Reports must list what was not checked.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <p>Researched through web search on 2026-12-28. The pages themselves could not be opened from the research environment, so these facts come from search summaries. Confirm rates and competitor features before relying on them.</p>
+    <ul>
+      <li>Corrections: <a href="https://www.tulapink.com/errata">Tula Pink</a>, <a href="https://elizabethhartman.com/corrections">Elizabeth Hartman</a>, <a href="https://ctpub.com/cdn/shop/files/11038_Errata.pdf">C&amp;T Publishing</a>, <a href="https://s31968.pcdn.co/pattern-corrections-mccalls-quilting/">McCall's Quilting</a></li>
+      <li>Tech editors in the rate search: <a href="https://www.jamiesquiltstudio.com/editing">Jamie's Quilt Studio</a>, <a href="https://sewbeachyquilts.com/pages/tech-editing">Sew Beachy Quilts</a>, <a href="https://duenorthhandmade.com/pages/tech-editing">Due North Handmade</a>, <a href="https://patchworksampler.com/technical-editing/">Patchwork Sampler</a></li>
+      <li>Tools: <a href="https://mathlessquilts.com/">Mathless Quilts</a>, <a href="https://quiltographer.vercel.app/">Quiltographer</a>, <a href="https://github.com/thadreber-web/crochet-pattern-validator">crochet-pattern-validator</a></li>
+    </ul>
+  </div>
+
+  <footer>CutTrue is a working name; trademark and domain availability have not been checked.</footer>
+</div>
+</body>
+</html>
