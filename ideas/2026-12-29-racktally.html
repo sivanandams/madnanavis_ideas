@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-29 — RackTally</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 0.7rem; }
+  .scroll { overflow-x: auto; margin-top: 0.8rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-29</div>
+    <h1>RackTally</h1>
+    <p class="pitch">Photograph returned racks of rental glassware and china, get an instant count against the order, and bill for missing pieces with proof attached.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent event rental companies with roughly 5 to 50 staff that rent tableware to caterers, venues and planners. The buyer is the owner or operations manager. The daily user is the warehouse crew checking in Monday's returns.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>A single wedding can send out thousands of glasses, plates and forks that are too cheap to tag individually. They come back dirty, mixed and all at once, and someone has to count them by hand before they go through the wash.</p>
+    <ul>
+      <li><strong>Counting takes real labor.</strong> One Point of Rental customer said hand counting its linens took several people every day. Linens can now carry RFID tags; a wine glass generally can't.</li>
+      <li><strong>Counts get contested.</strong> A caterer who hears about 11 missing glasses days later has no way to check. Without evidence, the easy choice is to waive the charge.</li>
+      <li><strong>Late counts cause shortages.</strong> Stock that was never properly counted in can already be promised to next weekend's event.</li>
+    </ul>
+    <p>The labor problem is documented. How much money goes unbilled is an assumption to test in customer interviews.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The office imports the order: items, quantities sent and replacement prices.</li>
+      <li>At check-in, a worker opens the order on a phone or a fixed tablet and photographs each open rack from above.</li>
+      <li>Vision AI finds the rack grid and marks each cell as filled, empty or unclear. The worker settles unclear cells with a tap.</li>
+      <li>Flatware goes on a scale. The app divides the net weight by the known weight of one piece.</li>
+      <li>Ordinary code compares sent with returned, and holds the order open if another truck is still due.</li>
+      <li>A manager approves the shortage. The customer gets a link with the photos, the count and a deadline to return found items before being billed.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Example Check-In</h2>
+    <p>An invented order, with invented replacement prices:</p>
+    <div class="scroll"><table>
+      <tr><th>Item</th><th>Sent</th><th>Counted</th><th>Result</th></tr>
+      <tr><td>Wine glass, 25-cell racks</td><td>250</td><td>9 full racks + 14 = 239</td><td>11 missing × $6 = $66</td></tr>
+      <tr><td>Dinner fork, 50 g each</td><td>240</td><td>11.5 kg net ÷ 50 g = 230</td><td>10 missing × $2 = $20</td></tr>
+      <tr><td><strong>To review</strong></td><td></td><td></td><td><strong>$86, with 10 rack photos and a scale reading</strong></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Data / Integrations Needed</h2>
+    <ul>
+      <li>Several thousand labeled photos of dirty, wet and partly filled racks, collected at pilot warehouses.</li>
+      <li>A catalog per company: rack layouts, piece weights and replacement prices.</li>
+      <li>CSV import and export at launch. Connections to rental systems such as Goodshuffle Pro or Point of Rental come later, once their API access is confirmed.</li>
+      <li>Manual entry of scale readings first, then Bluetooth scales.</li>
+      <li>Stripe for subscriptions. Shortage charges stay in the customer's own invoicing system.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>These are starting prices to test, not validated ones.</p>
+    <ul>
+      <li><strong>Starter:</strong> $99 a month for one warehouse and up to 100 check-ins.</li>
+      <li><strong>Busy season:</strong> $249 a month for unlimited check-ins and several stations.</li>
+      <li><strong>Off season:</strong> $29 a month to pause and keep records, since event work is seasonal.</li>
+    </ul>
+    <p>A flat fee is better than a share of recovered charges, which would reward overbilling and make caterers distrust the count.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>In:</strong> stemware and tumblers in standard open-top racks, flatware by weight, CSV orders, photo reports and manager approval.</li>
+      <li><strong>Out:</strong> stacked plates, linens, chip and crack detection, automatic billing, and any booking or inventory features. Workers can log breakage by hand.</li>
+      <li><strong>Validate first:</strong> spend two Mondays in each of three warehouses. Time the hand counts, photograph every rack and compare the results.</li>
+      <li><strong>Continue if:</strong> photo counts match a careful recount on at least 98% of racks, take half the time or less, and two of the three companies pay for a pilot.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Rental software and RFID track things worth tagging. The cheap, high-volume pieces still depend on someone counting. But glass racks are already a grid, so the hard problem of counting glasses becomes a simpler one: is each cell full or empty?</p>
+    <p>The photo is worth as much as the number. It turns "we think you're short" into something a caterer can check, and gives them a fair chance to find the missing rack.</p>
+  </div>
+
+  <div class="card">
+    <h2>Competition and Risks</h2>
+    <ul>
+      <li><strong>Rental platforms:</strong> Point of Rental already offers scanning and RFID counts to validate returns and charge for missing items. It or a rival could add photo counting.</li>
+      <li><strong>General vision tools:</strong> Roboflow markets counting of items on trays and racks, so the technology is available to others. The advantage has to come from the check-in workflow and training photos.</li>
+      <li><strong>Speed:</strong> an experienced worker can judge a full rack at a glance. If taking the photo is slower, the product has to sell on evidence alone.</li>
+      <li><strong>Limited market:</strong> a 2025 American Rental Association figure puts US event rental companies at about 6,000, and only some rent tableware.</li>
+    </ul>
+    <p>Our searches found no product built for photo-counting event rental tableware. That was a brief check, not proof that none exists.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <p>Researched through web search on 2026-12-29. These facts come from search summaries, because the two pages we tried to open were blocked. Confirm them before relying on them.</p>
+    <ul>
+      <li>Hand counting and RFID returns: <a href="https://www.point-of-rental.com/press-release/point-rental-software-offers-innovative-feature-event-industry/">Point of Rental press release</a></li>
+      <li>Rack and tray counting: <a href="https://roboflow.com/ai/count-and-quantity-verification">Roboflow</a></li>
+      <li>Company count, citing the American Rental Association: <a href="https://www.grandviewresearch.com/industry-analysis/party-supply-rental-market-report">Grand View Research</a></li>
+    </ul>
+  </div>
+
+  <footer>RackTally is a working name; trademark and domain availability have not been checked.</footer>
+</div>
+</body>
+</html>
