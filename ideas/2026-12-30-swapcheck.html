@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-30 — SwapCheck</title>
+<style>
+  :root {
+    --bg: #fbf9f7;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #96401a;
+    --accent-soft: #f8e6dc;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #f09a6c;
+      --accent-soft: #3a2418;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #f09a6c; --accent-soft: #3a2418; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf9f7; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #96401a; --accent-soft: #f8e6dc; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 0.7rem; }
+  .scroll { overflow-x: auto; margin-top: 0.8rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-30</div>
+    <h1>SwapCheck</h1>
+    <p class="pitch">Catch the allergen a food distributor's substitution just brought into a school kitchen, before the case leaves the loading dock.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+<p>US food-service teams that feed children with known allergies: small public districts, private and boarding schools, summer camps, and the regional caterers that serve them. The best fit runs about 3 to 20 kitchens without a full-time dietitian at each one.</p>
+    <p>The buyer is the food service director. The daily user is whoever signs for the delivery.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+<p>The kitchen orders its usual chicken nugget. It's out of stock, so the distributor sends another brand. The menu, the allergen chart and the letter to parents still describe the first one.</p>
+    <ul>
+      <li><strong>It is a routine event.</strong> Some districts warn families that distributors swap out-of-stock items during the school year.</li>
+      <li><strong>The check is done by hand.</strong> One district's written policy has the kitchen manager compare each substitute's ingredients with a label binder. If there is a new allergen, the product is set aside and returned for credit.</li>
+      <li><strong>It happens at a bad time.</strong> The driver is waiting, breakfast is starting, and the original label is in a binder somewhere else.</li>
+    </ul>
+    <p>A miss can seriously harm a child. How often substitutes really add an allergen, and what directors would pay to catch it, are still unknown and need testing.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+<ol>
+      <li>The director loads the approved product list, a label photo for each item, and the menu items that use it.</li>
+      <li>On delivery, staff photograph the invoice. The app matches item codes to the approved list and shows only the unfamiliar ones.</li>
+      <li>Staff photograph the ingredient and allergen panel on each unfamiliar case.</li>
+      <li>AI transcribes the panel. Ordinary code then compares it with the approved label for the nine major US allergens, plus any others the kitchen tracks.</li>
+      <li>The app shows one of three results: <strong>Hold</strong> (new allergen), <strong>No new allergen found</strong> (a person must confirm against the label), or <strong>Can't tell</strong> (treated as a hold).</li>
+      <li>A hold alerts the director, lists the affected menu items and dates, and drafts the return-for-credit note. The director decides what happens next.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Example Delivery</h2>
+<p>An invented delivery with three unfamiliar item codes:</p>
+    <div class="scroll"><table>
+      <tr><th>Ordered</th><th>Received</th><th>Label difference</th><th>Result</th></tr>
+      <tr><td>Chicken nugget, brand A (wheat)</td><td>Brand B (wheat, milk)</td><td>Adds milk</td><td><strong>Hold.</strong> Affects Tuesday and Thursday lunch</td></tr>
+      <tr><td>Hamburger bun, brand C (wheat, sesame)</td><td>Brand D (wheat, sesame)</td><td>None found</td><td>Staff confirm against the label</td></tr>
+      <tr><td>Ranch dressing, brand E (egg, milk)</td><td>Brand F, torn label</td><td>Unreadable</td><td><strong>Can't tell.</strong> Hold for the director</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Data / Integrations Needed</h2>
+<ul>
+      <li>Each customer's approved items, label photos and menu links. Setting these up is the hardest part of onboarding, so do it for the first customers.</li>
+      <li>Invoice and label reading through a vision model, tested on photos of creased, wet and badly lit cases.</li>
+      <li>CSV import for order guides and menus. Direct distributor and menu-system connections come later, once access is confirmed.</li>
+      <li>The USDA Foods Database as a cross-check for USDA commodity items. The physical label always takes priority.</li>
+      <li>Text and email alerts. No student names or medical records are needed.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+<p>These are starting prices to test, not validated ones.</p>
+    <ul>
+      <li><strong>Single kitchen:</strong> $59 a month.</li>
+      <li><strong>Group:</strong> $39 per kitchen a month from 3 kitchens, billed yearly to suit school budgets.</li>
+      <li><strong>Setup:</strong> $300 per site to photograph and load the approved list.</li>
+      <li><strong>Camps:</strong> $249 per site for a summer season.</li>
+    </ul>
+    <p>A 10-kitchen group would pay $4,680 a year plus setup. Never charge per check, because staff shouldn't have a reason to skip one.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+<ul>
+      <li><strong>In:</strong> one distributor's invoice format, packaged foods with printed labels, three results, director alerts, scheduled label rechecks, and a dated log of every check.</li>
+      <li><strong>Out:</strong> recipes, menu publishing, ordering, individual student profiles, kitchen cross-contact, and any claim that a food is safe.</li>
+      <li><strong>Validate first:</strong> collect 60 days of invoices from five kitchens. Count the substitutions and have a dietitian identify which ones added an allergen.</li>
+      <li><strong>Then test accuracy:</strong> run at least 300 label photos against a dietitian's reading. Any missed allergen shown as "none found" stops the launch until it is fixed.</li>
+      <li><strong>Continue if:</strong> kitchens see a substitution most weeks, checks take under a minute per item, and three of the five pay for a pilot.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+<p>Allergen software usually starts with the recipe or menu. That works only if the food in the freezer matches the record. SwapCheck starts at the loading dock, where the two stop matching.</p>
+    <p>It also asks a narrower question than "is this food safe?" It asks what changed from the product already approved. That gives the AI a small reading job, leaves the comparison to simple rules, and keeps the decision with a person.</p>
+  </div>
+
+  <div class="card">
+    <h2>Competition and Risks</h2>
+<ul>
+      <li><strong>Menu and purchasing platforms:</strong> Nutrislice sells allergen alerts to K-12 schools. Access Procure Wizard updates allergen data when products or suppliers change. Meez writes about this same substitution problem. Any of them could add a receiving check.</li>
+      <li><strong>Liability:</strong> a missed allergen could injure someone. Get legal advice and insurance before the first pilot, and keep the human label check mandatory.</li>
+      <li><strong>Same code, new recipe:</strong> a manufacturer can change ingredients without changing the item code. Invoice matching will miss that, so version one also needs scheduled label rechecks, and must tell customers about the gap.</li>
+      <li><strong>Slow sales:</strong> public districts buy on annual budgets. Camps and private schools are likely the faster start.</li>
+    </ul>
+    <p>Our searches found no product that starts with a delivery invoice and checks substitutes for new allergens. That was a brief check, not proof that none exists.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sources</h2>
+<p>Researched through web search on 2026-12-30. These facts come from search summaries, because the three pages we tried to open were blocked. Confirm them before relying on them.</p>
+    <ul>
+      <li>Substitute review, label binder and return for credit: <a href="https://lincolnk12.org/our-district/departments/food-service/student-food-service-policy">Lincoln K-12 food service policy</a></li>
+      <li>Label checks on every purchase: <a href="https://primeroedge.com/allergens-part-three-reading-labels-substitutions/">PrimeroEdge</a></li>
+      <li>Allergen data for commodity items and its limits: <a href="https://www.fna.usda.gov/usda-foods/database-faqs">USDA Foods Database FAQs</a></li>
+      <li>Related products: <a href="https://nutrislice.com/products/allergen-intelligence.md">Nutrislice</a>, <a href="https://www.theaccessgroup.com/en-gb/hospitality/software/allergen-nutritional-management/">Access Procure Wizard</a>, <a href="https://www.getmeez.com/blog/supplier-substitutions-allergen-compliance">Meez</a></li>
+    </ul>
+  </div>
+
+  <footer>SwapCheck is a working name; trademark and domain availability have not been checked.</footer>
+</div>
+</body>
+</html>
