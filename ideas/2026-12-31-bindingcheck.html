@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2026-12-31 — BindingCheck</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2026-12-31</div>
+    <h1>BindingCheck</h1>
+    <p class="pitch">Ski shops photograph a customer's bindings at the counter and learn, before accepting the job, whether the manufacturer still indemnifies that model.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent ski shops in North America that mount and adjust customer-owned bindings, with one to five locations and seasonal technicians. The buyer is the owner or service manager. Used-gear sellers and ski swaps are a second segment.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>Binding makers indemnify shops only for models on their current approved lists, and models drop off as they age. The lists go to retailers and are not generally public. A technician facing a scuffed 11-year-old binding has to work out the exact model, find the right list, and decide whether to refuse the job while the customer waits.</p>
+    <p style="margin-top:.7rem">A wrong yes can leave the shop without the manufacturer's protection if the skier is hurt. A wrong no loses a paid job. The hardest calls come at peak season, when the newest staff are on the counter.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>Before the season, the shop uploads the approved-binding lists it already receives. The software turns them into a table, and the service manager confirms it.</li>
+      <li>At intake, staff photograph the toe, heel and any visible markings.</li>
+      <li>Image matching suggests up to three models with reference pictures. Staff pick the match or choose "can't tell".</li>
+      <li>A fixed lookup, not AI, returns <strong>Listed</strong>, <strong>Not listed</strong> or <strong>Ask a certified technician</strong>, and shows the source list and row.</li>
+      <li>If the binding is listed, the job opens with a record for the technician's name, tester readings and customer signature. If not, the customer gets a printed or texted explanation.</li>
+      <li>The shop can export the full record for any job if a manufacturer, insurer or lawyer asks.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>Approved lists:</strong> each shop's own copies, kept private to that shop unless the manufacturer or trade association licenses wider use.</li>
+      <li><strong>Reference photos:</strong> a labelled set of common bindings, built with pilot shops and used-gear sellers.</li>
+      <li><strong>Technician certifications:</strong> brand and expiry date, entered by the shop.</li>
+      <li><strong>Later:</strong> point-of-sale, work-order and binding-tester connections. Version one needs only a phone browser and PDF or CSV export.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Starting prices to test: $399 per location per season, or $249 for shops that prepay before October. A $99 weekend pass covers ski swaps. At $399, 150 locations would bring in about $60,000 a year, so this is a small, focused business unless it expands into other shop liability records.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>Include:</strong> alpine bindings from three major brands, list upload and review, photo matching, the lookup, the job record, and export.</li>
+      <li><strong>Leave out:</strong> release-setting calculations, touring bindings, rental fleets, inventory and payments.</li>
+      <li><strong>Test first:</strong> ask five shops to log every binding they had to look up or refuse over two weeks. Continue only if it happens often enough to pay for.</li>
+      <li><strong>Launch window:</strong> pilot from January to March, then sell from August to October, before the next season.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Existing tools concentrate on what happens after a shop accepts the job: work orders, rental fleets and release-test logs. The earlier question, "should we touch this binding at all?", still depends on recognising old hardware and checking a restricted list. A brief search found no product that answers it from a photo.</p>
+    <p style="margin-top:.7rem">AI handles only the identification, and a person confirms it. The liability decision comes from the shop's own list, so it can be traced to a source.</p>
+  </div>
+
+  <div class="card">
+    <h2>Risks &amp; Evidence</h2>
+    <ul>
+      <li><strong>List rights:</strong> manufacturers or the trade association may object to software use. Settle this before building.</li>
+      <li><strong>Wrong matches:</strong> similar models can have different status, so uncertain photos must go to a technician.</li>
+      <li><strong>Competition:</strong> binding-log and rental apps could add this feature.</li>
+      <li><strong>How far this was checked:</strong> search results only; the linked pages were not opened in full. Demand and prices are untested. This is not legal advice.</li>
+    </ul>
+    <p style="margin-top:.7rem">Sources: <a href="https://www.nssra.com/membership-services">NSSRA member services (combined list)</a>, <a href="https://www.skibum.net/do-it-up/gear-guide/indemnified-bindings/">Skibum indemnified bindings guide</a>, <a href="https://www.saminfo.com/archives/2020-2029/2026/january-2026/keeping-track-in-rental">SAM Magazine on rental records</a>, <a href="https://play.google.com/store/apps/details?id=com.lean.bindinglog&amp;hl=en_US">Ski Shop Binding Release Check app</a>, <a href="https://www.findflowstate.app/">FlowState</a>.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
