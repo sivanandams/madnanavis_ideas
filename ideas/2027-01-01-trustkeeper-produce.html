@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2027-01-01 — TrustKeeper Produce</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  .card p + p, .card ul + p { margin-top: 0.7rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2027-01-01</div>
+    <h1>TrustKeeper Produce</h1>
+    <p class="pitch">Produce sellers find out before a truck leaves whether their paperwork still gives them priority to be paid if the buyer goes under.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>US fruit and vegetable shippers, grower-packers and brokers with roughly 5 to 50 staff, who sell on credit and invoice from QuickBooks or spreadsheets. The buyer is the owner, controller or whoever handles receivables.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>A federal law, the Perishable Agricultural Commodities Act (PACA), makes produce buyers hold unpaid-for produce and its proceeds in trust for the seller. That can put a seller ahead of ordinary creditors when a buyer fails, but only if the seller's paperwork qualifies.</p>
+    <p>It is easy to lose. Payment terms agreed before the sale cannot run past 30 days from acceptance. Licensed sellers need specific wording on each invoice; others must send a written notice within 30 days of the missed due date. One salesperson agreeing to "net 45" by email can put the protection in doubt, and nobody notices until the buyer stops paying.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The seller connects QuickBooks and uploads credit applications, buyer agreements and its invoice template.</li>
+      <li>Sales staff forward order emails and purchase orders to a dedicated address.</li>
+      <li>AI pulls out every payment term and highlights the sentence it came from. A person confirms anything unclear.</li>
+      <li>Fixed rules, not AI, mark each open invoice <strong>Looks protected</strong>, <strong>At risk</strong> or <strong>Needs review</strong>, with the reason.</li>
+      <li>For a new order, the seller gets a warning and suggested replacement wording before shipping on risky terms.</li>
+      <li>When an invoice goes unpaid, the system tracks the notice deadline and drafts the notice for the seller to approve and send.</li>
+      <li>If a buyer fails, one click exports invoices, terms, delivery proof and notices for the seller's lawyer.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>QuickBooks Online:</strong> customers, invoices, due dates and payments.</li>
+      <li><strong>Documents:</strong> forwarded email, purchase orders, credit applications and bills of lading.</li>
+      <li><strong>Rules:</strong> the PACA regulation (7 CFR 46.46), turned into a checklist and reviewed by a produce lawyer.</li>
+      <li><strong>Licence details:</strong> the seller's own PACA licence number and expiry date, entered by hand at first.</li>
+      <li><strong>Later:</strong> produce-specific accounting systems and buyer licence checks.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Starting prices to test: a $490 one-time audit of all open invoices, then $199 a month for up to 200 invoices or $399 a month for up to 1,000. At $199, 100 customers would bring in about $239,000 a year. Avoid taking a percentage of recovered money, which could raise legal and licensing questions.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>Include:</strong> QuickBooks sync, document upload, term extraction, the three-way status, deadline reminders, notice drafts and export.</li>
+      <li><strong>Leave out:</strong> filing claims, debt collection, quality disputes, Canadian sales and buyer credit scores.</li>
+      <li><strong>Test first:</strong> audit open invoices by hand for five shippers. Continue only if at least three have real money at risk and would pay to keep it checked.</li>
+      <li><strong>First sales channel:</strong> produce lawyers, farm bookkeepers and regional grower-shipper associations.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>Most receivables tools ask "who is late?" This asks "if this buyer never pays, where do we stand?" The answer sits in emails and old credit forms that accounting software doesn't read.</p>
+    <p>Many sellers may assume the standard wording on their invoice is enough. The product looks for the terms elsewhere that could undo it. AI only finds and quotes those terms; the status comes from rules that can be checked. The one-time audit also gives a small founder something to sell before the software is finished.</p>
+  </div>
+
+  <div class="card">
+    <h2>Risks &amp; Evidence</h2>
+    <ul>
+      <li><strong>Legal grey areas:</strong> courts have differed on spoken extensions and some after-the-fact agreements. Those cases must show "Needs review", never "protected".</li>
+      <li><strong>False comfort:</strong> a wrong "Looks protected" is the worst failure. Lawyer review and clear limits are needed before launch.</li>
+      <li><strong>Competition:</strong> Reserva advertises a PACA Trust module, and other produce systems could add one. The gap to test is small sellers who won't replace QuickBooks.</li>
+      <li><strong>Low urgency:</strong> sellers may not care until a buyer fails, so the audit has to show dollars at risk.</li>
+      <li><strong>How far this was checked:</strong> search results only; the linked pages could not be opened in full. Demand and prices are untested. This is not legal advice.</li>
+    </ul>
+    <p>Sources: <a href="https://www.ams.usda.gov/rules-regulations/paca/paca-trust">USDA on the PACA trust</a>, <a href="https://www.ecfr.gov/current/title-7/subtitle-B/chapter-I/subchapter-B/part-46/subject-group-ECFR0f1c060bb2072d9/section-46.46">7 CFR 46.46</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2011-04-12/pdf/2011-8718.pdf">2011 USDA rule on late-payment agreements</a>, <a href="https://law.justia.com/cases/federal/district-courts/idaho/iddce/1:2016cv00489/38128/29">Janicek v. First Fruits (D. Idaho 2017)</a>, <a href="https://onreserva.com/produce-traceability-with-fsma-and-fsvp">Reserva</a>.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
