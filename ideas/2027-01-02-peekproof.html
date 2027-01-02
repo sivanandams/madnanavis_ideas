@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Idea — 2027-01-02 — PeekProof</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --card-bg: #ffffff;
+    --ink: #171d19;
+    --ink-soft: #4d5750;
+    --accent: #1f6b45;
+    --accent-soft: #dcefe2;
+    --border: #dde6e0;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10140f;
+      --card-bg: #171d17;
+      --ink: #e9f1ec;
+      --ink-soft: #a9b8ae;
+      --accent: #4fbd85;
+      --accent-soft: #1c3327;
+      --border: #2b332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --card-bg: #171d17; --ink: #e9f1ec; --ink-soft: #a9b8ae;
+    --accent: #4fbd85; --accent-soft: #1c3327; --border: #2b332c;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7faf8; --card-bg: #ffffff; --ink: #171d19; --ink-soft: #4d5750;
+    --accent: #1f6b45; --accent-soft: #dcefe2; --border: #dde6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .card h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+    font-family: var(--mono);
+  }
+  .card p, .card li { margin: 0; color: var(--ink); }
+  .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li + li { margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .nonobvious {
+    border-color: var(--accent);
+  }
+  footer {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+  .card p + p, .card ul + p { margin-top: 0.7rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SaaS Idea Log — 2027-01-02</div>
+    <h1>PeekProof</h1>
+    <p class="pitch">Mail shops check every letter in a print job for private details that could slide into view through the envelope window.</p>
+  </header>
+
+  <div class="card">
+    <h2>Target Customer</h2>
+    <p>Independent US print-and-mail shops with roughly 5 to 50 staff that send letters for clinics, health plans, debt collectors and lenders. The buyer is the owner or the operations or compliance manager. In-house mailrooms at regional health plans and billing companies could come later.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pain Point</h2>
+    <p>A folded letter is smaller than its envelope, so it moves in transit. A line that sits safely below the window on a proof can end up showing through it. The opposite also happens: the address slides out of view and the mailing can lose its postage discount or come back.</p>
+    <p>The stakes can be high. In 2018 Aetna agreed to pay about $17 million after letters to nearly 12,000 people showed references to HIV medication through the envelope window. In debt collection, a federal appeals court ruled in 2014 that an account number visible through a window could break the law, and in 2019 applied the same reasoning to a scannable QR code.</p>
+    <p>The usual check is to stuff a few samples and tap them. That can miss the one record in 40,000 with an extra address line that pushes everything down.</p>
+  </div>
+
+  <div class="card">
+    <h2>MVP Workflow</h2>
+    <ol>
+      <li>The shop sets up each envelope once: inside size, window size and window position.</li>
+      <li>An operator drops in the finished print PDF and picks the envelope and fold.</li>
+      <li>The software works out how far the folded letter can slide and tilt, then maps everything the window could reveal.</li>
+      <li>It checks every letter in the file, not a sample, and reads any barcodes or QR codes in that area.</li>
+      <li>Fixed rules flag anything visible other than the approved address block, and any address that could be cut off.</li>
+      <li>A small AI model labels what was exposed, such as a diagnosis, account number or date of birth, so the worst cases come first.</li>
+      <li>The operator sees the failing letters with the window drawn on top, plus a suggested fix: move the block, change the fold or switch envelopes.</li>
+      <li>A signed-off report is saved with the job for the shop's client.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; Integrations Needed</h2>
+    <ul>
+      <li><strong>Print-ready PDFs:</strong> text, positions and images for each letter. No client database access.</li>
+      <li><strong>Envelope library:</strong> common window envelopes, confirmed by measuring real stock because suppliers vary.</li>
+      <li><strong>Rules:</strong> current USPS window-envelope standards and each client's list of what may show.</li>
+      <li><strong>Local processing:</strong> a desktop app that keeps letters on the shop's own computer. Only licence and usage counts go online.</li>
+      <li><strong>Later:</strong> watched folders, AFP and PostScript files, and links to print workflow software.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing Model</h2>
+    <p>Starting prices to test: $299 a month per site for unlimited jobs on two computers, or $599 with client-branded reports and watched folders. Offer a $750 one-time review of a shop's ten most common letters as the way in. At $299, 80 shops would bring in about $287,000 a year.</p>
+  </div>
+
+  <div class="card">
+    <h2>First Version Scope</h2>
+    <ul>
+      <li><strong>Include:</strong> PDF only, #10 single- and double-window envelopes, standard tri-folds, one-sheet letters, every-record checks and the PDF report.</li>
+      <li><strong>Leave out:</strong> camera inspection, multi-page inserts, address correction, postage and legal advice.</li>
+      <li><strong>Test first:</strong> review past jobs by hand for five shops, using redacted files. Continue only if at least two turn up a real exposure and three would pay to keep checking.</li>
+      <li><strong>First sales channel:</strong> regional mailer associations, envelope suppliers and collection-industry compliance consultants.</li>
+    </ul>
+  </div>
+
+  <div class="card nonobvious">
+    <h2>What Makes It Non-Obvious</h2>
+    <p>It looks like a printing problem, but it is a geometry and privacy problem. The proof is correct, the data is correct and the envelope is correct. The leak only exists once the three are combined and the letter moves.</p>
+    <p>Free online tools already check postal artwork for size, bleed and address zones, so that market is crowded. They look at one design. PeekProof checks thousands of different letters inside a particular envelope, and the saved report gives a shop something to show clients who audit it.</p>
+  </div>
+
+  <div class="card">
+    <h2>Risks &amp; Evidence</h2>
+    <ul>
+      <li><strong>Rare event:</strong> shops may feel tap tests are enough. The past-job review has to find real problems, or there is no business.</li>
+      <li><strong>False comfort:</strong> real folds and envelopes vary. The tool needs a safety margin and should add to a physical test, not replace it.</li>
+      <li><strong>Competition:</strong> searches found no dedicated product, but large mailing-software vendors may offer something similar or could add it.</li>
+      <li><strong>Legal limits:</strong> the debt-collection rulings cover one federal circuit, and many courts elsewhere read the law more narrowly.</li>
+      <li><strong>Sensitive files:</strong> even with local processing, healthcare clients may ask for security reviews and contracts.</li>
+      <li><strong>How far this was checked:</strong> search results only; the linked pages were not opened in full. Confirm the current USPS wording before building. Demand and prices are untested.</li>
+    </ul>
+    <p>Sources: <a href="https://www.npr.org/sections/health-shots/2018/01/17/572312972/aetna-agrees">NPR on the Aetna settlement</a>, <a href="https://law.justia.com/cases/federal/appellate-courts/ca3/13-3588/13-3588-2014-10-10.html">Douglass v. Convergent (3d Cir. 2014)</a>, <a href="https://www.consumerfinancialserviceslawmonitor.com/2019/08/third-circuit-holds-displaying-scannable-qr-code-on-envelopes-violates-fdcpa/">summary of DiNaples v. MRS BPO (3d Cir. 2019)</a>, <a href="https://des.wa.gov/services/print-mail/mail-services/how-save-money-mail/postal-regulation-regarding-window-envelopes">Washington State on the window-envelope rule</a>, <a href="https://www.wichita.edu/about/wsunews/archive/index.php?cnid=6833">Wichita State on the tap test</a>, <a href="https://www.mailpro.org/tools/file-check/">MailPro's free artwork checker</a>.</p>
+  </div>
+
+  <footer>Generated as part of a recurring solo-founder idea-generation routine.</footer>
+</div>
+</body>
+</html>
